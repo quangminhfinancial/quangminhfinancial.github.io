@@ -159,6 +159,25 @@
         /* Thông báo Toast */
         .toast-hidden { transform: translateY(18px); opacity: 0; pointer-events: none; }
         .toast-visible { transform: translateY(0); opacity: 1; }
+        /* Nút chuyển ngôn ngữ (VI / EN / DE) */
+        .lang-btn {
+            padding: 5px 9px;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            color: #CBD5E1;
+            transition: all 0.2s ease;
+        }
+        .lang-btn:hover {
+            color: #F3D579;
+        }
+        .lang-btn.active {
+            background: linear-gradient(135deg, #F3D579 0%, #D4AF37 55%, #B88A1E 100%);
+            color: #09090B;
+            font-weight: 800;
+            box-shadow: 0 4px 12px -2px rgba(212, 175, 55, 0.45);
+        }
     </style>
 </head>
 <body class="selection:bg-champagne selection:text-obsidian">
@@ -174,44 +193,54 @@
                         <span class="block text-sm sm:text-base font-extrabold tracking-tight text-white">
                             quangminh<span class="text-gold-gradient">financial</span>
                         </span>
-                        <span class="hidden sm:block text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-400">
+                        <span data-i18n="brand_sub" class="hidden sm:block text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-400">
                             Tạ Quang Minh Advisory
                         </span>
                     </div>
                 </a>
 
                 <!-- Liên kết điều hướng máy tính -->
-                <nav class="hidden lg:flex items-center gap-8">
-                    <a href="#gioi-thieu" class="text-sm font-medium text-slate-300 hover:text-champagne-light transition-colors">Giới thiệu</a>
-                    <a href="#nang-luc" class="text-sm font-medium text-slate-300 hover:text-champagne-light transition-colors">Năng lực</a>
-                    <a href="#su-nghiep" class="text-sm font-medium text-slate-300 hover:text-champagne-light transition-colors">Kinh nghiệm</a>
-                    <a href="#du-an" class="text-sm font-medium text-slate-300 hover:text-champagne-light transition-colors">Dự án</a>
-                    <a href="#lien-he" class="text-sm font-medium text-slate-300 hover:text-champagne-light transition-colors">Liên hệ</a>
+                <nav class="hidden lg:flex items-center gap-7">
+                    <a href="#gioi-thieu" data-i18n="nav_about" class="text-sm font-medium text-slate-300 hover:text-champagne-light transition-colors">Giới thiệu</a>
+                    <a href="#nang-luc" data-i18n="nav_expertise" class="text-sm font-medium text-slate-300 hover:text-champagne-light transition-colors">Năng lực</a>
+                    <a href="#su-nghiep" data-i18n="nav_experience" class="text-sm font-medium text-slate-300 hover:text-champagne-light transition-colors">Kinh nghiệm</a>
+                    <a href="#du-an" data-i18n="nav_projects" class="text-sm font-medium text-slate-300 hover:text-champagne-light transition-colors">Dự án</a>
+                    <a href="#lien-he" data-i18n="nav_contact" class="text-sm font-medium text-slate-300 hover:text-champagne-light transition-colors">Liên hệ</a>
                 </nav>
 
-                <!-- Nút gọi nhanh máy tính -->
-                <a href="tel:0876768899" class="hidden lg:inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gold-gradient text-obsidian font-bold text-sm hover:opacity-95 transition-all shadow-[0_8px_24px_-6px_rgba(212,175,55,0.45)]">
-                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-                    <span>Gọi 0876 768 899</span>
-                </a>
+                <!-- Cụm chuyển ngôn ngữ + Nút gọi nhanh -->
+                <div class="flex items-center gap-2.5 sm:gap-3">
+                    <!-- Bộ chọn ngôn ngữ VI / EN / DE -->
+                    <div class="inline-flex items-center p-1 rounded-xl bg-[#121216] border border-[#D4AF37]/30 shadow-inner" role="group" aria-label="Language switcher">
+                        <button type="button" data-lang="vi" class="lang-btn active" title="Tiếng Việt">VI</button>
+                        <button type="button" data-lang="en" class="lang-btn" title="English">EN</button>
+                        <button type="button" data-lang="de" class="lang-btn" title="Deutsch">DE</button>
+                    </div>
 
-                <!-- Nút mở menu điện thoại -->
-                <button type="button" id="mobile-menu-btn" aria-label="Mở menu điều hướng" class="lg:hidden inline-flex items-center justify-center p-2.5 rounded-xl bg-white/5 border border-white/10 text-slate-200 hover:text-champagne-light transition-colors">
+                    <!-- Nút gọi nhanh máy tính -->
+                    <a href="tel:0876768899" class="hidden lg:inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gold-gradient text-obsidian font-bold text-sm hover:opacity-95 transition-all shadow-[0_8px_24px_-6px_rgba(212,175,55,0.45)]">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                        <span data-i18n="nav_call">Gọi 0876 768 899</span>
+                    </a>
+
+                    <!-- Nút mở menu điện thoại -->
+                    <button type="button" id="mobile-menu-btn" aria-label="Menu" class="lg:hidden inline-flex items-center justify-center p-2.5 rounded-xl bg-white/5 border border-white/10 text-slate-200 hover:text-champagne-light transition-colors">
                     <svg id="icon-hamburger" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-                    <svg id="icon-close-menu" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-                </button>
+                        <svg id="icon-close-menu" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                    </button>
+                </div>
             </div>
         </div>
 
         <!-- Menu rút gọn trên điện thoại -->
         <div id="mobile-drawer" class="hidden lg:hidden border-t border-white/10 bg-[#101014]/98 backdrop-blur-xl px-5 py-4 space-y-1.5 shadow-2xl">
-            <a href="#gioi-thieu" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/5 hover:text-champagne-light">Giới thiệu</a>
-            <a href="#nang-luc" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/5 hover:text-champagne-light">Năng lực</a>
-            <a href="#su-nghiep" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/5 hover:text-champagne-light">Kinh nghiệm</a>
-            <a href="#du-an" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/5 hover:text-champagne-light">Dự án</a>
-            <a href="#lien-he" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/5 hover:text-champagne-light">Liên hệ</a>
+            <a href="#gioi-thieu" data-i18n="nav_about" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/5 hover:text-champagne-light">Giới thiệu</a>
+            <a href="#nang-luc" data-i18n="nav_expertise" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/5 hover:text-champagne-light">Năng lực</a>
+            <a href="#su-nghiep" data-i18n="nav_experience" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/5 hover:text-champagne-light">Kinh nghiệm</a>
+            <a href="#du-an" data-i18n="nav_projects" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/5 hover:text-champagne-light">Dự án</a>
+            <a href="#lien-he" data-i18n="nav_contact" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/5 hover:text-champagne-light">Liên hệ</a>
             <div class="pt-2">
-                <a href="tel:0876768899" class="block w-full text-center px-5 py-3 rounded-xl bg-gold-gradient text-obsidian font-bold text-sm">
+                <a href="tel:0876768899" data-i18n="hero_call_now" class="block w-full text-center px-5 py-3 rounded-xl bg-gold-gradient text-obsidian font-bold text-sm">
                     Gọi ngay: 0876 768 899
                 </a>
             </div>
@@ -235,7 +264,7 @@
                             <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#F3D579] opacity-75"></span>
                             <span class="relative inline-flex rounded-full h-2 w-2 bg-[#D4AF37]"></span>
                         </span>
-                        <span class="text-[11px] font-bold uppercase tracking-[0.16em] text-[#F3D579]">
+                        <span data-i18n="hero_badge" class="text-[11px] font-bold uppercase tracking-[0.16em] text-[#F3D579]">
                             QUANGMINHFINANCIAL • TÀI CHÍNH • CHIẾN LƯỢC AI
                         </span>
                     </div>
@@ -245,25 +274,25 @@
                         <h1 class="font-serif font-bold tracking-tight text-white text-4xl sm:text-5xl lg:text-[64px] leading-[1.08]">
                             Tạ Quang <span class="text-gold-gradient">Minh</span>
                         </h1>
-                        <p class="mt-3 text-lg sm:text-xl lg:text-[22px] leading-snug font-semibold text-slate-200">
+                        <p data-i18n="hero_role" class="mt-3 text-lg sm:text-xl lg:text-[22px] leading-snug font-semibold text-slate-200">
                             Cố vấn Tài chính Độc lập &amp; Chiến lược Tăng trưởng Doanh nghiệp
                         </p>
                     </div>
 
                     <!-- Giới thiệu ngắn gọn -->
-                    <p class="text-[15px] leading-relaxed text-slate-400 max-w-2xl">
+                    <p data-i18n-html="hero_bio" class="text-[15px] leading-relaxed text-slate-400 max-w-2xl">
                         Hơn <strong class="text-slate-100 font-semibold">10 năm kinh nghiệm</strong> điều hành doanh nghiệp, phát triển giáo dục, xúc tiến thương mại quốc tế, tư vấn đầu tư đa tài sản (quỹ quốc tế, chứng khoán, tài sản số) và tiên phong ứng dụng <strong class="text-slate-100 font-semibold">AI trong Sales &amp; Marketing</strong>.
                     </p>
 
                     <!-- 2 Nút hành động chính -->
                     <div class="flex flex-wrap items-center gap-3.5 pt-1">
                         <a href="#lien-he" class="px-6 py-3.5 rounded-xl bg-gold-gradient text-obsidian font-bold text-sm hover:opacity-95 transition-all shadow-[0_12px_28px_-8px_rgba(212,175,55,0.45)] inline-flex items-center gap-2">
-                            <span>Liên hệ tư vấn</span>
+                            <span data-i18n="hero_cta_consult">Liên hệ tư vấn</span>
                             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
                         </a>
                         <a href="tel:0876768899" class="px-6 py-3.5 rounded-xl glass-card text-white hover:border-[#D4AF37]/50 font-semibold text-sm transition-all inline-flex items-center gap-2">
                             <svg class="w-4 h-4 text-[#F3D579]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-                            <span>Gọi ngay: 0876 768 899</span>
+                            <span data-i18n="hero_call_now">Gọi ngay: 0876 768 899</span>
                         </a>
                     </div>
 
@@ -271,19 +300,19 @@
                     <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 pt-6 border-t border-white/10">
                         <div class="p-3.5 rounded-xl bg-[#121216]/80 border border-white/[0.06]">
                             <div class="text-2xl font-extrabold text-gold-gradient">10+</div>
-                            <div class="text-xs text-slate-400 mt-1 leading-snug">Năm kinh nghiệm</div>
+                            <div data-i18n="stat_1_lbl" class="text-xs text-slate-400 mt-1 leading-snug">Năm kinh nghiệm</div>
                         </div>
                         <div class="p-3.5 rounded-xl bg-[#121216]/80 border border-white/[0.06]">
                             <div class="text-2xl font-extrabold text-gold-gradient">2</div>
-                            <div class="text-xs text-slate-400 mt-1 leading-snug">Văn phòng sáng lập (HN &amp; TP.HCM)</div>
+                            <div data-i18n="stat_2_lbl" class="text-xs text-slate-400 mt-1 leading-snug">Văn phòng sáng lập (HN &amp; TP.HCM)</div>
                         </div>
                         <div class="p-3.5 rounded-xl bg-[#121216]/80 border border-white/[0.06]">
                             <div class="text-2xl font-extrabold text-gold-gradient">3</div>
-                            <div class="text-xs text-slate-400 mt-1 leading-snug">Thị trường đầu tư</div>
+                            <div data-i18n="stat_3_lbl" class="text-xs text-slate-400 mt-1 leading-snug">Thị trường đầu tư</div>
                         </div>
                         <div class="p-3.5 rounded-xl bg-[#121216]/80 border border-white/[0.06]">
                             <div class="text-2xl font-extrabold text-gold-gradient">AI-First</div>
-                            <div class="text-xs text-slate-400 mt-1 leading-snug">Hệ thống Marketing</div>
+                            <div data-i18n="stat_4_lbl" class="text-xs text-slate-400 mt-1 leading-snug">Hệ thống Marketing</div>
                         </div>
                     </div>
                 </div>
@@ -328,7 +357,7 @@
                             <div class="absolute bottom-4 left-4 right-4 z-20 p-3.5 rounded-2xl bg-[#09090B]/82 backdrop-blur-xl border border-[#D4AF37]/35 flex items-center justify-between gap-3 shadow-2xl">
                                 <div class="min-w-0">
                                     <div class="text-sm font-bold text-white tracking-wide truncate">Tạ Quang Minh</div>
-                                    <div class="text-[11px] font-medium text-[#F3D579] mt-0.5 truncate">quangminhfinancial • Advisor</div>
+                                    <div data-i18n="portrait_role" class="text-[11px] font-medium text-[#F3D579] mt-0.5 truncate">quangminhfinancial • Advisor</div>
                                 </div>
                                 <div class="w-8 h-8 rounded-xl bg-[#D4AF37]/15 border border-[#D4AF37]/35 flex items-center justify-center text-[#F3D579] shrink-0">
                                     <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
@@ -346,8 +375,8 @@
     <section id="nang-luc" class="py-16 sm:py-24 border-t border-white/[0.08]">
         <div class="max-w-7xl mx-auto px-5 sm:px-8">
             <div class="max-w-2xl mb-12 reveal">
-                <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-[#D4AF37] block mb-2.5">Năng lực cốt lõi</span>
-                <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight">
+                <span data-i18n="comp_eyebrow" class="text-[11px] font-bold uppercase tracking-[0.18em] text-[#D4AF37] block mb-2.5">Năng lực cốt lõi</span>
+                <h2 data-i18n="comp_heading" class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight">
                     Ba trụ cột tư vấn &amp; điều hành thực chiến
                 </h2>
             </div>
@@ -359,15 +388,15 @@
                         <div class="w-12 h-12 rounded-xl bg-[#D4AF37]/12 border border-[#D4AF37]/30 flex items-center justify-center text-[#F3D579] mb-6">
                             <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
                         </div>
-                        <h3 class="text-lg font-bold text-white mb-2.5">Tư vấn Tài chính &amp; Đầu tư Độc lập</h3>
-                        <p class="text-sm text-slate-400 leading-relaxed mb-6">
+                        <h3 data-i18n="p1_title" class="text-lg font-bold text-white mb-2.5">Tư vấn Tài chính &amp; Đầu tư Độc lập</h3>
+                        <p data-i18n="p1_desc" class="text-sm text-slate-400 leading-relaxed mb-6">
                             Phân bổ danh mục quỹ quốc tế, chứng khoán Việt Nam &amp; tài sản số; quản trị rủi ro và hoạch định tài chính cá nhân bền vững theo chu kỳ kinh tế.
                         </p>
                     </div>
                     <div class="flex flex-wrap gap-2 pt-4 border-t border-white/[0.08]">
-                        <span class="px-2.5 py-1 rounded-md bg-white/[0.04] text-[11px] font-medium text-slate-300">Quỹ quốc tế</span>
-                        <span class="px-2.5 py-1 rounded-md bg-white/[0.04] text-[11px] font-medium text-slate-300">Chứng khoán VN</span>
-                        <span class="px-2.5 py-1 rounded-md bg-white/[0.04] text-[11px] font-medium text-slate-300">Tài sản số</span>
+                        <span class="px-2.5 py-1 rounded-md bg-white/[0.04] text-[11px] font-medium text-slate-300" data-i18n="p1_tag1">Quỹ quốc tế</span>
+                        <span class="px-2.5 py-1 rounded-md bg-white/[0.04] text-[11px] font-medium text-slate-300" data-i18n="p1_tag2">Chứng khoán VN</span>
+                        <span class="px-2.5 py-1 rounded-md bg-white/[0.04] text-[11px] font-medium text-slate-300" data-i18n="p1_tag3">Tài sản số</span>
                     </div>
                 </div>
 
@@ -377,15 +406,15 @@
                         <div class="w-12 h-12 rounded-xl bg-[#D4AF37]/12 border border-[#D4AF37]/30 flex items-center justify-center text-[#F3D579] mb-6">
                             <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
                         </div>
-                        <h3 class="text-lg font-bold text-white mb-2.5">Quản trị Điều hành &amp; Phát triển Kinh doanh</h3>
-                        <p class="text-sm text-slate-400 leading-relaxed mb-6">
+                        <h3 data-i18n="p2_title" class="text-lg font-bold text-white mb-2.5">Quản trị Điều hành &amp; Phát triển Kinh doanh</h3>
+                        <p data-i18n="p2_desc" class="text-sm text-slate-400 leading-relaxed mb-6">
                             Thiết lập vận hành văn phòng, xây dựng đội ngũ Sales, tổ chức sự kiện xúc tiến thương mại và mở rộng mạng lưới thị trường Bắc – Nam.
                         </p>
                     </div>
                     <div class="flex flex-wrap gap-2 pt-4 border-t border-white/[0.08]">
-                        <span class="px-2.5 py-1 rounded-md bg-white/[0.04] text-[11px] font-medium text-slate-300">Vận hành chi nhánh</span>
-                        <span class="px-2.5 py-1 rounded-md bg-white/[0.04] text-[11px] font-medium text-slate-300">Hệ thống Sales</span>
-                        <span class="px-2.5 py-1 rounded-md bg-white/[0.04] text-[11px] font-medium text-slate-300">Giao thương B2B</span>
+                        <span class="px-2.5 py-1 rounded-md bg-white/[0.04] text-[11px] font-medium text-slate-300" data-i18n="p2_tag1">Vận hành chi nhánh</span>
+                        <span class="px-2.5 py-1 rounded-md bg-white/[0.04] text-[11px] font-medium text-slate-300" data-i18n="p2_tag2">Hệ thống Sales</span>
+                        <span class="px-2.5 py-1 rounded-md bg-white/[0.04] text-[11px] font-medium text-slate-300" data-i18n="p2_tag3">Giao thương B2B</span>
                     </div>
                 </div>
 
@@ -395,15 +424,15 @@
                         <div class="w-12 h-12 rounded-xl bg-[#D4AF37]/12 border border-[#D4AF37]/30 flex items-center justify-center text-[#F3D579] mb-6">
                             <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
                         </div>
-                        <h3 class="text-lg font-bold text-white mb-2.5">Marketing &amp; Hệ thống Nội dung AI</h3>
-                        <p class="text-sm text-slate-400 leading-relaxed mb-6">
+                        <h3 data-i18n="p3_title" class="text-lg font-bold text-white mb-2.5">Marketing &amp; Hệ thống Nội dung AI</h3>
+                        <p data-i18n="p3_desc" class="text-sm text-slate-400 leading-relaxed mb-6">
                             Xây dựng thương hiệu cá nhân &amp; doanh nghiệp, sản xuất video ngắn và infographic chuyển đổi cao bằng quy trình công nghệ AI hiện đại.
                         </p>
                     </div>
                     <div class="flex flex-wrap gap-2 pt-4 border-t border-white/[0.08]">
-                        <span class="px-2.5 py-1 rounded-md bg-white/[0.04] text-[11px] font-medium text-slate-300">Personal Branding</span>
-                        <span class="px-2.5 py-1 rounded-md bg-white/[0.04] text-[11px] font-medium text-slate-300">AI Video &amp; Visual</span>
-                        <span class="px-2.5 py-1 rounded-md bg-white/[0.04] text-[11px] font-medium text-slate-300">Tối ưu chuyển đổi</span>
+                        <span class="px-2.5 py-1 rounded-md bg-white/[0.04] text-[11px] font-medium text-slate-300" data-i18n="p3_tag1">Personal Branding</span>
+                        <span class="px-2.5 py-1 rounded-md bg-white/[0.04] text-[11px] font-medium text-slate-300" data-i18n="p3_tag2">AI Video &amp; Visual</span>
+                        <span class="px-2.5 py-1 rounded-md bg-white/[0.04] text-[11px] font-medium text-slate-300" data-i18n="p3_tag3">Tối ưu chuyển đổi</span>
                     </div>
                 </div>
             </div>
@@ -414,11 +443,11 @@
     <section id="su-nghiep" class="py-16 sm:py-24 bg-[#0D0D11] border-t border-white/[0.08]">
         <div class="max-w-7xl mx-auto px-5 sm:px-8">
             <div class="text-center max-w-2xl mx-auto mb-14 reveal">
-                <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-[#D4AF37] block mb-2.5">Hành trình sự nghiệp</span>
-                <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight mb-3">
+                <span data-i18n="exp_eyebrow" class="text-[11px] font-bold uppercase tracking-[0.18em] text-[#D4AF37] block mb-2.5">Hành trình sự nghiệp</span>
+                <h2 data-i18n="exp_heading" class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight mb-3">
                     Các cột mốc lãnh đạo &amp; phát triển
                 </h2>
-                <p class="text-sm text-slate-400">Hơn một thập kỷ trực tiếp sáng lập, điều hành doanh nghiệp và tư vấn chuyên sâu.</p>
+                <p data-i18n="exp_sub" class="text-sm text-slate-400">Hơn một thập kỷ trực tiếp sáng lập, điều hành doanh nghiệp và tư vấn chuyên sâu.</p>
             </div>
 
             <div class="relative">
@@ -430,31 +459,31 @@
                     <div class="relative grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-14 items-center pl-8 lg:pl-0 reveal">
                         <div class="lg:text-right">
                             <div class="glass-card rounded-2xl p-6 border-[#D4AF37]/40">
-                                <span class="inline-block px-3 py-1 rounded-full bg-[#D4AF37]/15 text-[#F3D579] text-xs font-bold mb-2.5">2022 – Hiện tại</span>
-                                <h3 class="text-base font-bold text-white mb-1.5">Cố vấn Tài chính &amp; Đầu tư Độc lập | Chuyên gia Sales, Marketing &amp; AI Content</h3>
+                                <span class="inline-block px-3 py-1 rounded-full bg-[#D4AF37]/15 text-[#F3D579] text-xs font-bold mb-2.5" data-i18n="m1_date">2022 – Hiện tại</span>
+                                <h3 data-i18n="m1_title" class="text-base font-bold text-white mb-1.5">Cố vấn Tài chính &amp; Đầu tư Độc lập | Chuyên gia Sales, Marketing &amp; AI Content</h3>
                                 <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
-                                    Hoạch định danh mục đầu tư đa kênh (quỹ quốc tế, chứng khoán, tài sản số) và xây dựng hệ thống truyền thông, video bán hàng ứng dụng AI cho doanh nghiệp.
+                                    <span data-i18n="m1_desc">Hoạch định danh mục đầu tư đa kênh (quỹ quốc tế, chứng khoán, tài sản số) và xây dựng hệ thống truyền thông, video bán hàng ứng dụng AI cho doanh nghiệp.</span>
                                 </p>
                             </div>
                         </div>
                         <span class="absolute left-[11px] lg:left-1/2 top-7 lg:top-1/2 -translate-x-1/2 lg:-translate-y-1/2 w-3.5 h-3.5 rounded-full bg-[#D4AF37] border-2 border-[#D4AF37] shadow-[0_0_0_5px_#09090B,0_0_18px_rgba(212,175,55,0.7)] z-10"></span>
                         <div class="hidden lg:flex items-center">
-                            <span class="text-xs font-semibold uppercase tracking-[0.14em] text-[#D4AF37]">Tài chính &bull; AI Marketing</span>
+                            <span class="text-xs font-semibold uppercase tracking-[0.14em] text-[#D4AF37]" data-i18n="m1_side">Tài chính • AI Marketing</span>
                         </div>
                     </div>
 
                     <!-- Mốc 2: 2020 - 2022 -->
                     <div class="relative grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-14 items-center pl-8 lg:pl-0 reveal">
                         <div class="hidden lg:flex items-center justify-end">
-                            <span class="text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">Hà Nội &amp; TP. Hồ Chí Minh</span>
+                            <span class="text-xs font-semibold uppercase tracking-[0.14em] text-slate-500" data-i18n="m2_side">Hà Nội &amp; TP. Hồ Chí Minh</span>
                         </div>
                         <span class="absolute left-[11px] lg:left-1/2 top-7 lg:top-1/2 -translate-x-1/2 lg:-translate-y-1/2 w-3.5 h-3.5 rounded-full bg-[#121216] border-2 border-[#D4AF37] shadow-[0_0_0_5px_#09090B] z-10"></span>
                         <div>
                             <div class="glass-card rounded-2xl p-6 hover:border-[#D4AF37]/35 transition-colors">
                                 <span class="inline-block px-3 py-1 rounded-full bg-white/5 text-slate-300 text-xs font-semibold mb-2.5">2020 – 2022</span>
-                                <h3 class="text-base font-bold text-white mb-1.5">Nhà sáng lập &amp; Điều hành — 2 Văn phòng Tuyển sinh Giáo dục</h3>
+                                <h3 data-i18n="m2_title" class="text-base font-bold text-white mb-1.5">Nhà sáng lập &amp; Điều hành — 2 Văn phòng Tuyển sinh Giáo dục</h3>
                                 <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
-                                    Trực tiếp thành lập, xây dựng đội ngũ tư vấn và điều hành đồng thời 2 văn phòng tuyển sinh tại Hà Nội và TP. Hồ Chí Minh.
+                                    <span data-i18n="m2_desc">Trực tiếp thành lập, xây dựng đội ngũ tư vấn và điều hành đồng thời 2 văn phòng tuyển sinh tại Hà Nội và TP. Hồ Chí Minh.</span>
                                 </p>
                             </div>
                         </div>
@@ -465,30 +494,30 @@
                         <div class="lg:text-right">
                             <div class="glass-card rounded-2xl p-6 hover:border-[#D4AF37]/35 transition-colors">
                                 <span class="inline-block px-3 py-1 rounded-full bg-white/5 text-slate-300 text-xs font-semibold mb-2.5">2019 – 2020</span>
-                                <h3 class="text-base font-bold text-white mb-1.5">Quản lý Trung tâm Ngoại ngữ &amp; Tin học</h3>
+                                <h3 data-i18n="m3_title" class="text-base font-bold text-white mb-1.5">Quản lý Trung tâm Ngoại ngữ &amp; Tin học</h3>
                                 <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
-                                    Điều hành hoạt động đào tạo, kiểm soát chất lượng giảng dạy và trực tiếp tổ chức khảo thí, cấp chứng chỉ Ngoại ngữ &amp; Tin học.
+                                    <span data-i18n="m3_desc">Điều hành hoạt động đào tạo, kiểm soát chất lượng giảng dạy và trực tiếp tổ chức khảo thí, cấp chứng chỉ Ngoại ngữ &amp; Tin học.</span>
                                 </p>
                             </div>
                         </div>
                         <span class="absolute left-[11px] lg:left-1/2 top-7 lg:top-1/2 -translate-x-1/2 lg:-translate-y-1/2 w-3.5 h-3.5 rounded-full bg-[#121216] border-2 border-[#D4AF37] shadow-[0_0_0_5px_#09090B] z-10"></span>
                         <div class="hidden lg:flex items-center">
-                            <span class="text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">Giáo dục &amp; Khảo thí</span>
+                            <span class="text-xs font-semibold uppercase tracking-[0.14em] text-slate-500" data-i18n="m3_side">Giáo dục &amp; Khảo thí</span>
                         </div>
                     </div>
 
                     <!-- Mốc 4: 2018 - 2019 -->
                     <div class="relative grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-14 items-center pl-8 lg:pl-0 reveal">
                         <div class="hidden lg:flex items-center justify-end">
-                            <span class="text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">Công ty TNHH TM DV SPT</span>
+                            <span class="text-xs font-semibold uppercase tracking-[0.14em] text-slate-500" data-i18n="m4_side">Công ty TNHH TM DV SPT</span>
                         </div>
                         <span class="absolute left-[11px] lg:left-1/2 top-7 lg:top-1/2 -translate-x-1/2 lg:-translate-y-1/2 w-3.5 h-3.5 rounded-full bg-[#121216] border-2 border-[#D4AF37] shadow-[0_0_0_5px_#09090B] z-10"></span>
                         <div>
                             <div class="glass-card rounded-2xl p-6 hover:border-[#D4AF37]/35 transition-colors">
                                 <span class="inline-block px-3 py-1 rounded-full bg-white/5 text-slate-300 text-xs font-semibold mb-2.5">2018 – 2019</span>
-                                <h3 class="text-base font-bold text-white mb-1.5">Trưởng phòng Kinh doanh — Công ty TNHH TM DV SPT</h3>
+                                <h3 data-i18n="m4_title" class="text-base font-bold text-white mb-1.5">Trưởng phòng Kinh doanh — Công ty TNHH TM DV SPT</h3>
                                 <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
-                                    Phụ trách phát triển kinh doanh, xây dựng đội ngũ bán hàng, triển khai các dịch vụ tổ chức sự kiện, kinh doanh du lịch và chiến dịch marketing của doanh nghiệp.
+                                    <span data-i18n="m4_desc">Phụ trách phát triển kinh doanh, xây dựng đội ngũ bán hàng, triển khai các dịch vụ tổ chức sự kiện, kinh doanh du lịch và chiến dịch marketing của doanh nghiệp.</span>
                                 </p>
                             </div>
                         </div>
@@ -499,15 +528,15 @@
                         <div class="lg:text-right">
                             <div class="glass-card rounded-2xl p-6 hover:border-[#D4AF37]/35 transition-colors">
                                 <span class="inline-block px-3 py-1 rounded-full bg-white/5 text-slate-300 text-xs font-semibold mb-2.5">2017 – 2018</span>
-                                <h3 class="text-base font-bold text-white mb-1.5">Điều phối Xúc tiến Thương mại &amp; Sự kiện — Doanh nghiệp Việt – Hàn</h3>
+                                <h3 data-i18n="m5_title" class="text-base font-bold text-white mb-1.5">Điều phối Xúc tiến Thương mại &amp; Sự kiện — Doanh nghiệp Việt – Hàn</h3>
                                 <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
-                                    Tổ chức các hội nghị kết nối giao thương song phương (B2B Matching), hỗ trợ doanh nghiệp Việt Nam và Hàn Quốc mở rộng hợp tác.
+                                    <span data-i18n="m5_desc">Tổ chức các hội nghị kết nối giao thương song phương (B2B Matching), hỗ trợ doanh nghiệp Việt Nam và Hàn Quốc mở rộng hợp tác.</span>
                                 </p>
                             </div>
                         </div>
                         <span class="absolute left-[11px] lg:left-1/2 top-7 lg:top-1/2 -translate-x-1/2 lg:-translate-y-1/2 w-3.5 h-3.5 rounded-full bg-[#121216] border-2 border-[#D4AF37] shadow-[0_0_0_5px_#09090B] z-10"></span>
                         <div class="hidden lg:flex items-center">
-                            <span class="text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">Giao thương Quốc tế</span>
+                            <span class="text-xs font-semibold uppercase tracking-[0.14em] text-slate-500" data-i18n="m5_side">Giao thương Quốc tế</span>
                         </div>
                     </div>
 
@@ -520,9 +549,9 @@
                         <div>
                             <div class="glass-card rounded-2xl p-6 hover:border-[#D4AF37]/35 transition-colors">
                                 <span class="inline-block px-3 py-1 rounded-full bg-white/5 text-slate-300 text-xs font-semibold mb-2.5">2016</span>
-                                <h3 class="text-base font-bold text-white mb-1.5">Quản trị Truyền thông &amp; Cộng đồng — Dự án Game Mobile tại VTC Game</h3>
+                                <h3 data-i18n="m6_title" class="text-base font-bold text-white mb-1.5">Quản trị Truyền thông &amp; Cộng đồng — Dự án Game Mobile tại VTC Game</h3>
                                 <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
-                                    Vận hành kênh truyền thông số, phát triển cộng đồng người chơi và phối hợp triển khai sự kiện ra mắt sản phẩm Game Mobile.
+                                    <span data-i18n="m6_desc">Vận hành kênh truyền thông số, phát triển cộng đồng người chơi và phối hợp triển khai sự kiện ra mắt sản phẩm Game Mobile.</span>
                                 </p>
                             </div>
                         </div>
@@ -538,13 +567,13 @@
                             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
                         </div>
                         <div>
-                            <span class="text-[11px] font-bold uppercase tracking-[0.16em] text-[#D4AF37] block mb-1">Nền tảng Học vấn</span>
-                            <h3 class="text-base font-bold text-white">Cử nhân Tài chính Doanh nghiệp (Bằng Khá)</h3>
-                            <p class="text-xs sm:text-sm text-slate-400 mt-0.5">Đại học Kinh tế Kỹ thuật Công nghiệp (UNETI)</p>
+                            <span class="text-[11px] font-bold uppercase tracking-[0.16em] text-[#D4AF37] block mb-1" data-i18n="edu_eyebrow">Nền tảng Học vấn</span>
+                            <h3 data-i18n="edu_degree" class="text-base font-bold text-white">Cử nhân Tài chính Doanh nghiệp (Bằng Khá)</h3>
+                            <p data-i18n="edu_school" class="text-xs sm:text-sm text-slate-400 mt-0.5">Đại học Kinh tế Kỹ thuật Công nghiệp (UNETI)</p>
                         </div>
                     </div>
                     <span class="self-start sm:self-center px-3.5 py-1.5 rounded-lg bg-[#09090B] border border-white/10 text-xs font-bold text-[#F3D579] shrink-0">
-                        Tốt nghiệp 2016
+                        <span data-i18n="edu_year">Tốt nghiệp 2016</span>
                     </span>
                 </div>
             </div>
@@ -556,18 +585,18 @@
         <div class="max-w-7xl mx-auto px-5 sm:px-8">
             <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 reveal">
                 <div class="max-w-xl">
-                    <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-[#D4AF37] block mb-2.5">Dự án tiêu biểu</span>
-                    <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight">
+                    <span data-i18n="proj_eyebrow" class="text-[11px] font-bold uppercase tracking-[0.18em] text-[#D4AF37] block mb-2.5">Dự án tiêu biểu</span>
+                    <h2 data-i18n="proj_heading" class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight">
                         Dấu ấn triển khai &amp; Giá trị thực tế
                     </h2>
                 </div>
 
                 <!-- Bộ lọc danh mục -->
                 <div class="flex flex-wrap gap-2" id="project-filters" role="tablist">
-                    <button type="button" data-filter="all" class="filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-gold-gradient text-obsidian transition-all">Tất cả</button>
-                    <button type="button" data-filter="finance" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-[#121216] text-slate-300 border border-white/10 hover:border-[#D4AF37]/40 hover:text-white transition-all">Tài chính &amp; Đầu tư</button>
-                    <button type="button" data-filter="business" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-[#121216] text-slate-300 border border-white/10 hover:border-[#D4AF37]/40 hover:text-white transition-all">Quản trị &amp; Kinh doanh</button>
-                    <button type="button" data-filter="ai" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-[#121216] text-slate-300 border border-white/10 hover:border-[#D4AF37]/40 hover:text-white transition-all">AI &amp; Marketing</button>
+                    <button type="button" data-filter="all" data-i18n="filter_all" class="filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-gold-gradient text-obsidian transition-all">Tất cả</button>
+                    <button type="button" data-filter="finance" data-i18n="filter_finance" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-[#121216] text-slate-300 border border-white/10 hover:border-[#D4AF37]/40 hover:text-white transition-all">Tài chính &amp; Đầu tư</button>
+                    <button type="button" data-filter="business" data-i18n="filter_business" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-[#121216] text-slate-300 border border-white/10 hover:border-[#D4AF37]/40 hover:text-white transition-all">Quản trị &amp; Kinh doanh</button>
+                    <button type="button" data-filter="ai" data-i18n="filter_ai" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-[#121216] text-slate-300 border border-white/10 hover:border-[#D4AF37]/40 hover:text-white transition-all">AI &amp; Marketing</button>
                 </div>
             </div>
 
@@ -577,16 +606,16 @@
                 <!-- Dự án 1 -->
                 <article data-category="finance" data-project-id="1" class="project-card group cursor-pointer glass-card rounded-2xl overflow-hidden hover:border-[#D4AF37]/50 transition-all duration-300 flex flex-col reveal">
                     <div class="p-6 pb-5 border-b border-white/[0.06] bg-gradient-to-br from-[#1B1810] to-[#121216] flex items-center justify-between">
-                        <span class="px-3 py-1 rounded-full bg-[#D4AF37]/15 border border-[#D4AF37]/30 text-[#F3D579] text-[11px] font-semibold">Tài chính &amp; Đầu tư</span>
+                        <span data-i18n="filter_finance" class="px-3 py-1 rounded-full bg-[#D4AF37]/15 border border-[#D4AF37]/30 text-[#F3D579] text-[11px] font-semibold">Tài chính &amp; Đầu tư</span>
                         <span class="text-[11px] font-mono text-slate-400">Multi-Asset Portfolio</span>
                     </div>
                     <div class="p-6 flex-1 flex flex-col justify-between">
                         <div>
-                            <h3 class="text-lg font-bold text-white mb-2 group-hover:text-[#F3D579] transition-colors">Tư vấn Phân bổ Danh mục Đầu tư Đa tài sản</h3>
-                            <p class="text-sm text-slate-400 leading-relaxed mb-5">Hoạch định cấu trúc tài sản cân bằng giữa quỹ quốc tế, chứng khoán Việt Nam và tài sản số theo khẩu vị rủi ro của từng nhà đầu tư.</p>
+                            <h3 class="text-lg font-bold text-white mb-2 group-hover:text-[#F3D579] transition-colors" data-i18n="pj1_title">Tư vấn Phân bổ Danh mục Đầu tư Đa tài sản</h3>
+                            <p class="text-sm text-slate-400 leading-relaxed mb-5" data-i18n="pj1_desc">Hoạch định cấu trúc tài sản cân bằng giữa quỹ quốc tế, chứng khoán Việt Nam và tài sản số theo khẩu vị rủi ro của từng nhà đầu tư.</p>
                         </div>
                         <div class="flex items-center text-xs font-bold text-[#F3D579]">
-                            <span>Xem phân tích dự án</span>
+                            <span data-i18n="pj_view_case">Xem phân tích dự án</span>
                             <svg class="w-4 h-4 ml-1.5 group-hover:translate-x-1 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
                         </div>
                     </div>
@@ -595,16 +624,16 @@
                 <!-- Dự án 2 -->
                 <article data-category="business" data-project-id="2" class="project-card group cursor-pointer glass-card rounded-2xl overflow-hidden hover:border-[#D4AF37]/50 transition-all duration-300 flex flex-col reveal">
                     <div class="p-6 pb-5 border-b border-white/[0.06] bg-gradient-to-br from-[#161520] to-[#121216] flex items-center justify-between">
-                        <span class="px-3 py-1 rounded-full bg-[#D4AF37]/15 border border-[#D4AF37]/30 text-[#F3D579] text-[11px] font-semibold">Quản trị &amp; Kinh doanh</span>
-                        <span class="text-[11px] font-mono text-slate-400">Hà Nội &amp; TP.HCM</span>
+                        <span data-i18n="filter_business" class="px-3 py-1 rounded-full bg-[#D4AF37]/15 border border-[#D4AF37]/30 text-[#F3D579] text-[11px] font-semibold">Quản trị &amp; Kinh doanh</span>
+                        <span data-i18n="pj2_loc" class="text-[11px] font-mono text-slate-400">Hà Nội &amp; TP.HCM</span>
                     </div>
                     <div class="p-6 flex-1 flex flex-col justify-between">
                         <div>
-                            <h3 class="text-lg font-bold text-white mb-2 group-hover:text-[#F3D579] transition-colors">Sáng lập &amp; Điều hành 2 Văn phòng Tuyển sinh Bắc – Nam</h3>
-                            <p class="text-sm text-slate-400 leading-relaxed mb-5">Thiết lập mô hình vận hành, tuyển dụng đội ngũ và chuẩn hóa quy trình tư vấn chuyển đổi học viên tại hai thị trường lớn nhất cả nước.</p>
+                            <h3 class="text-lg font-bold text-white mb-2 group-hover:text-[#F3D579] transition-colors" data-i18n="pj2_title">Sáng lập &amp; Điều hành 2 Văn phòng Tuyển sinh Bắc – Nam</h3>
+                            <p class="text-sm text-slate-400 leading-relaxed mb-5" data-i18n="pj2_desc">Thiết lập mô hình vận hành, tuyển dụng đội ngũ và chuẩn hóa quy trình tư vấn chuyển đổi học viên tại hai thị trường lớn nhất cả nước.</p>
                         </div>
                         <div class="flex items-center text-xs font-bold text-[#F3D579]">
-                            <span>Xem phân tích dự án</span>
+                            <span data-i18n="pj_view_case">Xem phân tích dự án</span>
                             <svg class="w-4 h-4 ml-1.5 group-hover:translate-x-1 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
                         </div>
                     </div>
@@ -613,16 +642,16 @@
                 <!-- Dự án 3 -->
                 <article data-category="ai" data-project-id="3" class="project-card group cursor-pointer glass-card rounded-2xl overflow-hidden hover:border-[#D4AF37]/50 transition-all duration-300 flex flex-col reveal">
                     <div class="p-6 pb-5 border-b border-white/[0.06] bg-gradient-to-br from-[#131924] to-[#121216] flex items-center justify-between">
-                        <span class="px-3 py-1 rounded-full bg-[#D4AF37]/15 border border-[#D4AF37]/30 text-[#F3D579] text-[11px] font-semibold">AI &amp; Marketing</span>
+                        <span data-i18n="filter_ai" class="px-3 py-1 rounded-full bg-[#D4AF37]/15 border border-[#D4AF37]/30 text-[#F3D579] text-[11px] font-semibold">AI &amp; Marketing</span>
                         <span class="text-[11px] font-mono text-slate-400">AI Video &amp; Retail</span>
                     </div>
                     <div class="p-6 flex-1 flex flex-col justify-between">
                         <div>
-                            <h3 class="text-lg font-bold text-white mb-2 group-hover:text-[#F3D579] transition-colors">Chiến dịch Video Quảng bá &amp; Marketing Bán lẻ Ứng dụng AI</h3>
-                            <p class="text-sm text-slate-400 leading-relaxed mb-5">Xây dựng quy trình sản xuất video ngắn và hình ảnh thương mại bằng AI, tối ưu chi phí sáng tạo và gia tăng tỷ lệ chuyển đổi đơn hàng.</p>
+                            <h3 class="text-lg font-bold text-white mb-2 group-hover:text-[#F3D579] transition-colors" data-i18n="pj3_title">Chiến dịch Video Quảng bá &amp; Marketing Bán lẻ Ứng dụng AI</h3>
+                            <p class="text-sm text-slate-400 leading-relaxed mb-5" data-i18n="pj3_desc">Xây dựng quy trình sản xuất video ngắn và hình ảnh thương mại bằng AI, tối ưu chi phí sáng tạo và gia tăng tỷ lệ chuyển đổi đơn hàng.</p>
                         </div>
                         <div class="flex items-center text-xs font-bold text-[#F3D579]">
-                            <span>Xem phân tích dự án</span>
+                            <span data-i18n="pj_view_case">Xem phân tích dự án</span>
                             <svg class="w-4 h-4 ml-1.5 group-hover:translate-x-1 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
                         </div>
                     </div>
@@ -631,16 +660,16 @@
                 <!-- Dự án 4 -->
                 <article data-category="ai" data-project-id="4" class="project-card group cursor-pointer glass-card rounded-2xl overflow-hidden hover:border-[#D4AF37]/50 transition-all duration-300 flex flex-col reveal">
                     <div class="p-6 pb-5 border-b border-white/[0.06] bg-gradient-to-br from-[#1A1614] to-[#121216] flex items-center justify-between">
-                        <span class="px-3 py-1 rounded-full bg-[#D4AF37]/15 border border-[#D4AF37]/30 text-[#F3D579] text-[11px] font-semibold">AI &amp; Marketing</span>
+                        <span data-i18n="filter_ai" class="px-3 py-1 rounded-full bg-[#D4AF37]/15 border border-[#D4AF37]/30 text-[#F3D579] text-[11px] font-semibold">AI &amp; Marketing</span>
                         <span class="text-[11px] font-mono text-slate-400">quangminhfinancial</span>
                     </div>
                     <div class="p-6 flex-1 flex flex-col justify-between">
                         <div>
-                            <h3 class="text-lg font-bold text-white mb-2 group-hover:text-[#F3D579] transition-colors">Hệ sinh thái Thương hiệu Cá nhân Tài chính &amp; Tư duy</h3>
-                            <p class="text-sm text-slate-400 leading-relaxed mb-5">Phát triển chuỗi nội dung chuyên sâu về tài chính cá nhân, đầu tư và tư duy kinh doanh qua Infographic &amp; Reels đa nền tảng.</p>
+                            <h3 class="text-lg font-bold text-white mb-2 group-hover:text-[#F3D579] transition-colors" data-i18n="pj4_title">Hệ sinh thái Thương hiệu Cá nhân Tài chính &amp; Tư duy</h3>
+                            <p class="text-sm text-slate-400 leading-relaxed mb-5" data-i18n="pj4_desc">Phát triển chuỗi nội dung chuyên sâu về tài chính cá nhân, đầu tư và tư duy kinh doanh qua Infographic &amp; Reels đa nền tảng.</p>
                         </div>
                         <div class="flex items-center text-xs font-bold text-[#F3D579]">
-                            <span>Xem phân tích dự án</span>
+                            <span data-i18n="pj_view_case">Xem phân tích dự án</span>
                             <svg class="w-4 h-4 ml-1.5 group-hover:translate-x-1 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
                         </div>
                     </div>
@@ -649,16 +678,16 @@
                 <!-- Dự án 5 -->
                 <article data-category="business" data-project-id="5" class="project-card group cursor-pointer glass-card rounded-2xl overflow-hidden hover:border-[#D4AF37]/50 transition-all duration-300 flex flex-col reveal">
                     <div class="p-6 pb-5 border-b border-white/[0.06] bg-gradient-to-br from-[#191418] to-[#121216] flex items-center justify-between">
-                        <span class="px-3 py-1 rounded-full bg-[#D4AF37]/15 border border-[#D4AF37]/30 text-[#F3D579] text-[11px] font-semibold">Quản trị &amp; Kinh doanh</span>
+                        <span data-i18n="filter_business" class="px-3 py-1 rounded-full bg-[#D4AF37]/15 border border-[#D4AF37]/30 text-[#F3D579] text-[11px] font-semibold">Quản trị &amp; Kinh doanh</span>
                         <span class="text-[11px] font-mono text-slate-400">Vietnam – Korea B2B</span>
                     </div>
                     <div class="p-6 flex-1 flex flex-col justify-between">
                         <div>
-                            <h3 class="text-lg font-bold text-white mb-2 group-hover:text-[#F3D579] transition-colors">Chuỗi Sự kiện Xúc tiến Thương mại Song phương Việt – Hàn</h3>
-                            <p class="text-sm text-slate-400 leading-relaxed mb-5">Điều phối chương trình kết nối giao thương B2B giữa doanh nghiệp Việt Nam và Hàn Quốc, thúc đẩy ký kết hợp tác phân phối.</p>
+                            <h3 class="text-lg font-bold text-white mb-2 group-hover:text-[#F3D579] transition-colors" data-i18n="pj5_title">Chuỗi Sự kiện Xúc tiến Thương mại Song phương Việt – Hàn</h3>
+                            <p class="text-sm text-slate-400 leading-relaxed mb-5" data-i18n="pj5_desc">Điều phối chương trình kết nối giao thương B2B giữa doanh nghiệp Việt Nam và Hàn Quốc, thúc đẩy ký kết hợp tác phân phối.</p>
                         </div>
                         <div class="flex items-center text-xs font-bold text-[#F3D579]">
-                            <span>Xem phân tích dự án</span>
+                            <span data-i18n="pj_view_case">Xem phân tích dự án</span>
                             <svg class="w-4 h-4 ml-1.5 group-hover:translate-x-1 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
                         </div>
                     </div>
@@ -667,16 +696,16 @@
                 <!-- Dự án 6 -->
                 <article data-category="business" data-project-id="6" class="project-card group cursor-pointer glass-card rounded-2xl overflow-hidden hover:border-[#D4AF37]/50 transition-all duration-300 flex flex-col reveal">
                     <div class="p-6 pb-5 border-b border-white/[0.06] bg-gradient-to-br from-[#141A1A] to-[#121216] flex items-center justify-between">
-                        <span class="px-3 py-1 rounded-full bg-[#D4AF37]/15 border border-[#D4AF37]/30 text-[#F3D579] text-[11px] font-semibold">Quản trị &amp; Kinh doanh</span>
+                        <span data-i18n="filter_business" class="px-3 py-1 rounded-full bg-[#D4AF37]/15 border border-[#D4AF37]/30 text-[#F3D579] text-[11px] font-semibold">Quản trị &amp; Kinh doanh</span>
                         <span class="text-[11px] font-mono text-slate-400">Education Ops</span>
                     </div>
                     <div class="p-6 flex-1 flex flex-col justify-between">
                         <div>
-                            <h3 class="text-lg font-bold text-white mb-2 group-hover:text-[#F3D579] transition-colors">Vận hành Trung tâm Ngoại ngữ – Tin học &amp; Khảo thí Chứng chỉ</h3>
-                            <p class="text-sm text-slate-400 leading-relaxed mb-5">Quản trị toàn bộ quy trình đào tạo, tổ chức các kỳ thi sát hạch và cấp chứng chỉ chuẩn hóa với quy mô hàng nghìn thí sinh.</p>
+                            <h3 class="text-lg font-bold text-white mb-2 group-hover:text-[#F3D579] transition-colors" data-i18n="pj6_title">Vận hành Trung tâm Ngoại ngữ – Tin học &amp; Khảo thí Chứng chỉ</h3>
+                            <p class="text-sm text-slate-400 leading-relaxed mb-5" data-i18n="pj6_desc">Quản trị toàn bộ quy trình đào tạo, tổ chức các kỳ thi sát hạch và cấp chứng chỉ chuẩn hóa với quy mô hàng nghìn thí sinh.</p>
                         </div>
                         <div class="flex items-center text-xs font-bold text-[#F3D579]">
-                            <span>Xem phân tích dự án</span>
+                            <span data-i18n="pj_view_case">Xem phân tích dự án</span>
                             <svg class="w-4 h-4 ml-1.5 group-hover:translate-x-1 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
                         </div>
                     </div>
@@ -702,12 +731,12 @@
                             onerror="this.onerror=null; this.src='https://placehold.co/120x120/121216/D4AF37?text=QMF';"
                         >
                         <div>
-                            <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-[#D4AF37] block">Liên hệ &amp; Hợp tác</span>
-                            <h2 class="text-2xl font-extrabold text-white">Kết nối trực tiếp</h2>
+                            <span data-i18n="contact_eyebrow" class="text-[11px] font-bold uppercase tracking-[0.18em] text-[#D4AF37] block">Liên hệ &amp; Hợp tác</span>
+                            <h2 data-i18n="contact_heading" class="text-2xl font-extrabold text-white">Kết nối trực tiếp</h2>
                         </div>
                     </div>
 
-                    <p class="text-sm text-slate-400 leading-relaxed">
+                    <p data-i18n-html="contact_intro" class="text-sm text-slate-400 leading-relaxed">
                         Trao đổi về tư vấn danh mục đầu tư, chiến lược phát triển doanh nghiệp hoặc triển khai hệ thống Sales &amp; Marketing ứng dụng AI cùng <strong class="text-slate-200">quangminhfinancial</strong>.
                     </p>
 
@@ -719,13 +748,13 @@
                                     <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
                                 </div>
                                 <div class="min-w-0">
-                                    <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Số điện thoại / Zalo</div>
+                                    <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400" data-i18n="contact_phone_lbl">Số điện thoại / Zalo</div>
                                     <a href="tel:0876768899" class="text-sm font-bold text-white hover:text-[#F3D579] transition-colors truncate block">0876 768 899</a>
                                 </div>
                             </div>
                             <div class="flex items-center gap-1.5 shrink-0">
-                                <a href="tel:0876768899" class="px-2.5 py-2 rounded-lg bg-gold-gradient text-obsidian text-xs font-bold hover:opacity-95 transition-opacity">Gọi</a>
-                                <button type="button" id="btn-copy-phone" class="px-2.5 py-2 rounded-lg bg-white/5 hover:bg-[#D4AF37] text-slate-200 hover:text-obsidian border border-white/10 text-xs font-bold transition-colors">Sao chép</button>
+                                <a href="tel:0876768899" class="px-2.5 py-2 rounded-lg bg-gold-gradient text-obsidian text-xs font-bold hover:opacity-95 transition-opacity" data-i18n="btn_call_short">Gọi</a>
+                                <button type="button" id="btn-copy-phone" data-i18n="btn_copy" class="px-2.5 py-2 rounded-lg bg-white/5 hover:bg-[#D4AF37] text-slate-200 hover:text-obsidian border border-white/10 text-xs font-bold transition-colors">Sao chép</button>
                             </div>
                         </div>
 
@@ -736,13 +765,13 @@
                                     <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
                                 </div>
                                 <div class="min-w-0">
-                                    <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Email công việc</div>
+                                    <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400" data-i18n="contact_email_lbl">Email công việc</div>
                                     <a href="mailto:quangminh.gec@gmail.com" class="text-sm font-bold text-white hover:text-[#F3D579] transition-colors truncate block">quangminh.gec@gmail.com</a>
                                 </div>
                             </div>
                             <div class="flex items-center gap-1.5 shrink-0">
-                                <a href="mailto:quangminh.gec@gmail.com" class="px-2.5 py-2 rounded-lg bg-white/5 hover:bg-white/10 text-slate-200 border border-white/10 text-xs font-bold transition-colors">Gửi mail</a>
-                                <button type="button" id="btn-copy-email" class="px-2.5 py-2 rounded-lg bg-white/5 hover:bg-[#D4AF37] text-slate-200 hover:text-obsidian border border-white/10 text-xs font-bold transition-colors">Sao chép</button>
+                                <a href="mailto:quangminh.gec@gmail.com" class="px-2.5 py-2 rounded-lg bg-white/5 hover:bg-white/10 text-slate-200 border border-white/10 text-xs font-bold transition-colors" data-i18n="btn_send_mail">Gửi mail</a>
+                                <button type="button" id="btn-copy-email" data-i18n="btn_copy" class="px-2.5 py-2 rounded-lg bg-white/5 hover:bg-[#D4AF37] text-slate-200 hover:text-obsidian border border-white/10 text-xs font-bold transition-colors">Sao chép</button>
                             </div>
                         </div>
 
@@ -754,7 +783,7 @@
                                 </div>
                                 <div class="min-w-0">
                                     <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Facebook</div>
-                                    <div class="text-sm font-bold text-white group-hover:text-[#F3D579] transition-colors truncate">Tạ Quang Minh (Facebook cá nhân)</div>
+                                    <div class="text-sm font-bold text-white group-hover:text-[#F3D579] transition-colors truncate" data-i18n="contact_fb_val">Tạ Quang Minh (Facebook cá nhân)</div>
                                 </div>
                             </div>
                             <svg class="w-4 h-4 text-slate-500 group-hover:text-[#F3D579] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
@@ -766,8 +795,8 @@
                                 <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
                             </div>
                             <div>
-                                <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Địa điểm</div>
-                                <div class="text-sm font-bold text-white">Hà Nội, Việt Nam</div>
+                                <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400" data-i18n="contact_loc_lbl">Địa điểm</div>
+                                <div class="text-sm font-bold text-white" data-i18n="contact_loc_val">Hà Nội, Việt Nam</div>
                             </div>
                         </div>
                     </div>
@@ -776,46 +805,46 @@
                 <!-- Cột phải: Biểu mẫu gửi yêu cầu -->
                 <div class="lg:col-span-7 reveal">
                     <div class="glass-card rounded-2xl p-6 sm:p-8">
-                        <h3 class="text-xl font-bold text-white mb-1.5">Gửi yêu cầu trao đổi</h3>
-                        <p class="text-xs sm:text-sm text-slate-400 mb-6">Vui lòng để lại thông tin, tôi sẽ phản hồi trong vòng 24 giờ làm việc.</p>
+                        <h3 data-i18n="form_title" class="text-xl font-bold text-white mb-1.5">Gửi yêu cầu trao đổi</h3>
+                        <p data-i18n="form_sub" class="text-xs sm:text-sm text-slate-400 mb-6">Vui lòng để lại thông tin, tôi sẽ phản hồi trong vòng 24 giờ làm việc.</p>
 
                         <form id="inquiry-form" class="space-y-4">
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 <div>
-                                    <label for="f-name" class="block text-xs font-semibold text-slate-300 mb-1.5">Họ và tên <span class="text-[#D4AF37]">*</span></label>
-                                    <input type="text" id="f-name" required placeholder="Nguyễn Văn A" class="w-full px-4 py-3 rounded-xl bg-[#09090B] border border-white/10 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-[#D4AF37] transition-colors">
+                                    <label for="f-name" class="block text-xs font-semibold text-slate-300 mb-1.5"><span data-i18n="form_name_lbl">Họ và tên</span> <span class="text-[#D4AF37]">*</span></label>
+                                    <input type="text" id="f-name" required data-i18n-placeholder="form_name_ph" placeholder="Nguyễn Văn A" class="w-full px-4 py-3 rounded-xl bg-[#09090B] border border-white/10 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-[#D4AF37] transition-colors">
                                 </div>
                                 <div>
-                                    <label for="f-contact" class="block text-xs font-semibold text-slate-300 mb-1.5">Email / Số điện thoại <span class="text-[#D4AF37]">*</span></label>
-                                    <input type="text" id="f-contact" required placeholder="09xx xxx xxx hoặc email" class="w-full px-4 py-3 rounded-xl bg-[#09090B] border border-white/10 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-[#D4AF37] transition-colors">
+                                    <label for="f-contact" class="block text-xs font-semibold text-slate-300 mb-1.5"><span data-i18n="form_contact_lbl">Email / Số điện thoại</span> <span class="text-[#D4AF37]">*</span></label>
+                                    <input type="text" id="f-contact" required data-i18n-placeholder="form_contact_ph" placeholder="09xx xxx xxx hoặc email" class="w-full px-4 py-3 rounded-xl bg-[#09090B] border border-white/10 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-[#D4AF37] transition-colors">
                                 </div>
                             </div>
 
                             <div>
-                                <label for="f-topic" class="block text-xs font-semibold text-slate-300 mb-1.5">Lĩnh vực quan tâm</label>
+                                <label for="f-topic" class="block text-xs font-semibold text-slate-300 mb-1.5" data-i18n="form_topic_lbl">Lĩnh vực quan tâm</label>
                                 <select id="f-topic" class="w-full px-4 py-3 rounded-xl bg-[#09090B] border border-white/10 text-sm text-white focus:outline-none focus:border-[#D4AF37] transition-colors">
-                                    <option value="Tư vấn Tài chính & Đầu tư">Tư vấn Tài chính &amp; Đầu tư Độc lập</option>
-                                    <option value="Quản trị & Phát triển Kinh doanh">Quản trị Điều hành &amp; Phát triển Kinh doanh</option>
-                                    <option value="Marketing & AI Content">Marketing &amp; Hệ thống Nội dung AI</option>
-                                    <option value="Hợp tác khác">Hợp tác chiến lược khác</option>
+                                    <option value="Tư vấn Tài chính & Đầu tư" data-i18n="opt_finance">Tư vấn Tài chính &amp; Đầu tư Độc lập</option>
+                                    <option value="Quản trị & Phát triển Kinh doanh" data-i18n="opt_business">Quản trị Điều hành &amp; Phát triển Kinh doanh</option>
+                                    <option value="Marketing & AI Content" data-i18n="opt_ai">Marketing &amp; Hệ thống Nội dung AI</option>
+                                    <option value="Hợp tác khác" data-i18n="opt_other">Hợp tác chiến lược khác</option>
                                 </select>
                             </div>
 
                             <div>
-                                <label for="f-message" class="block text-xs font-semibold text-slate-300 mb-1.5">Nội dung trao đổi <span class="text-[#D4AF37]">*</span></label>
-                                <textarea id="f-message" rows="4" required placeholder="Mô tả ngắn gọn mục tiêu hoặc vấn đề bạn muốn thảo luận..." class="w-full px-4 py-3 rounded-xl bg-[#09090B] border border-white/10 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-[#D4AF37] transition-colors resize-none"></textarea>
+                                <label for="f-message" class="block text-xs font-semibold text-slate-300 mb-1.5"><span data-i18n="form_msg_lbl">Nội dung trao đổi</span> <span class="text-[#D4AF37]">*</span></label>
+                                <textarea id="f-message" rows="4" required data-i18n-placeholder="form_msg_ph" placeholder="Mô tả ngắn gọn mục tiêu hoặc vấn đề bạn muốn thảo luận..." class="w-full px-4 py-3 rounded-xl bg-[#09090B] border border-white/10 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-[#D4AF37] transition-colors resize-none"></textarea>
                             </div>
 
                             <button type="submit" id="btn-submit-form" class="w-full py-3.5 px-6 rounded-xl bg-gold-gradient text-obsidian font-bold text-sm hover:opacity-95 transition-all shadow-[0_10px_24px_-6px_rgba(212,175,55,0.45)] flex items-center justify-center gap-2">
-                                <span>Gửi yêu cầu ngay</span>
+                                <span data-i18n="form_submit_btn">Gửi yêu cầu ngay</span>
                                 <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
                             </button>
 
                             <div id="form-confirm" class="hidden p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs sm:text-sm flex items-start gap-2.5">
                                 <svg class="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
                                 <div>
-                                    <div class="font-bold text-emerald-200">Đã tiếp nhận yêu cầu thành công!</div>
-                                    <div class="mt-0.5 text-emerald-300/90">Cảm ơn bạn đã kết nối với quangminhfinancial. Anh Tạ Quang Minh sẽ phản hồi sớm nhất.</div>
+                                    <div data-i18n="form_ok_title" class="font-bold text-emerald-200">Đã tiếp nhận yêu cầu thành công!</div>
+                                    <div data-i18n="form_ok_desc" class="mt-0.5 text-emerald-300/90">Cảm ơn bạn đã kết nối với quangminhfinancial. Anh Tạ Quang Minh sẽ phản hồi sớm nhất.</div>
                                 </div>
                             </div>
                         </form>
@@ -841,7 +870,7 @@
                     </div>
                 </div>
                 <button type="button" id="btn-back-top" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#121216] border border-white/10 hover:border-[#D4AF37]/45 text-xs font-semibold text-slate-300 hover:text-[#F3D579] transition-colors shrink-0">
-                    <span>Lên đầu trang</span>
+                    <span data-i18n="back_top">Lên đầu trang</span>
                     <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
                 </button>
             </div>
@@ -863,21 +892,21 @@
             </div>
             <div class="p-6 overflow-y-auto space-y-5 text-sm">
                 <div>
-                    <div class="text-[11px] font-bold uppercase tracking-[0.14em] text-[#D4AF37] mb-1.5">Bối cảnh &amp; Thách thức</div>
+                    <div class="text-[11px] font-bold uppercase tracking-[0.14em] text-[#D4AF37] mb-1.5" data-i18n="modal_challenge_lbl">Bối cảnh &amp; Thách thức</div>
                     <p id="m-challenge" class="text-slate-300 leading-relaxed"></p>
                 </div>
                 <div>
-                    <div class="text-[11px] font-bold uppercase tracking-[0.14em] text-[#D4AF37] mb-1.5">Vai trò &amp; Triển khai</div>
+                    <div class="text-[11px] font-bold uppercase tracking-[0.14em] text-[#D4AF37] mb-1.5" data-i18n="modal_exec_lbl">Vai trò &amp; Triển khai</div>
                     <p id="m-execution" class="text-slate-300 leading-relaxed"></p>
                 </div>
                 <div class="p-4 rounded-xl bg-[#09090B] border border-white/10">
-                    <div class="text-[11px] font-bold uppercase tracking-[0.14em] text-[#D4AF37] mb-2.5">Kết quả &amp; Tác động</div>
+                    <div class="text-[11px] font-bold uppercase tracking-[0.14em] text-[#D4AF37] mb-2.5" data-i18n="modal_impact_lbl">Kết quả &amp; Tác động</div>
                     <ul id="m-impact" class="space-y-2 text-slate-200 text-xs sm:text-sm"></ul>
                 </div>
             </div>
             <div class="p-4 px-6 border-t border-white/10 flex items-center justify-end gap-3 bg-[#0E0E12]">
-                <button type="button" id="btn-close-modal-2" class="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-200 text-xs font-semibold transition-colors">Đóng</button>
-                <a href="#lien-he" id="btn-modal-contact" class="px-4 py-2 rounded-xl bg-gold-gradient text-obsidian text-xs font-bold transition-opacity hover:opacity-95">Trao đổi dự án tương tự</a>
+                <button type="button" id="btn-close-modal-2" data-i18n="modal_close" class="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-200 text-xs font-semibold transition-colors">Đóng</button>
+                <a href="#lien-he" id="btn-modal-contact" data-i18n="modal_discuss" class="px-4 py-2 rounded-xl bg-gold-gradient text-obsidian text-xs font-bold transition-opacity hover:opacity-95">Trao đổi dự án tương tự</a>
             </div>
         </div>
     </div>
@@ -1012,82 +1041,634 @@
                 });
             });
 
-            // 7. Hộp thoại xem chi tiết từng dự án
-            const projectDetails = {
-                '1': {
-                    category: 'Tài chính & Đầu tư',
-                    title: 'Tư vấn Phân bổ Danh mục Đầu tư Đa tài sản',
-                    challenge: 'Nhiều nhà đầu tư cá nhân gặp rủi ro tập trung vốn vào một kênh duy nhất và bị chi phối bởi tâm lý ngắn hạn khi thị trường biến động.',
-                    execution: 'Vai trò Cố vấn Độc lập: Phân tích dòng tiền, mục tiêu tài chính dài hạn và thiết kế tỷ trọng phân bổ khoa học giữa Quỹ quốc tế, Chứng khoán Việt Nam và Tài sản số kèm kỷ luật tái cân bằng định kỳ.',
-                    impact: [
-                        'Giúp khách hàng xây dựng danh mục đa dạng hóa, kiểm soát tốt rủi ro sụt giảm vốn.',
-                        'Chuẩn hóa kỷ luật đầu tư dựa trên dữ liệu vĩ mô thay vì cảm xúc thị trường.',
-                        'Duy trì hiệu suất tăng trưởng tài sản bền vững qua nhiều chu kỳ kinh tế.'
-                    ]
-                },
-                '2': {
-                    category: 'Quản trị & Kinh doanh',
-                    title: 'Sáng lập & Điều hành 2 Văn phòng Tuyển sinh Bắc – Nam',
-                    challenge: 'Thị trường giáo dục cạnh tranh gay gắt, đòi hỏi mô hình vận hành linh hoạt để mở rộng đồng thời tại cả Hà Nội và TP. Hồ Chí Minh.',
-                    execution: 'Vai trò Nhà sáng lập & Điều hành (2020 – 2022): Trực tiếp thiết lập cơ sở, tuyển dụng – đào tạo đội ngũ tư vấn và chuẩn hóa quy trình chăm sóc học viên khép kín.',
-                    impact: [
-                        'Vận hành ổn định đồng thời 2 văn phòng trọng điểm tại Hà Nội & TP.HCM.',
-                        'Nâng cao rõ rệt tỷ lệ chuyển đổi học viên nhờ kịch bản tư vấn bài bản.',
-                        'Xây dựng đội ngũ kinh doanh chủ động, tự vận hành hiệu quả.'
-                    ]
-                },
-                '3': {
-                    category: 'AI & Marketing',
-                    title: 'Chiến dịch Video Quảng bá & Marketing Bán lẻ Ứng dụng AI',
-                    challenge: 'Chi phí sản xuất hình ảnh và video quảng cáo truyền thống cao, tốc độ thử nghiệm nội dung chậm khiến chiến dịch khó tối ưu chuyển đổi.',
-                    execution: 'Vai trò Chuyên gia AI Marketing: Ứng dụng chuỗi công cụ AI tạo sinh để sản xuất video ngắn (Reels/TikTok), hình ảnh sản phẩm cao cấp và kịch bản bán hàng đa biến thể.',
-                    impact: [
-                        'Giảm 60% chi phí và rút ngắn thời gian sản xuất nội dung quảng bá.',
-                        'Tăng tần suất thử nghiệm sáng tạo, cải thiện trực tiếp tỷ lệ tương tác và chuyển đổi.',
-                        'Chuẩn hóa quy trình Marketing AI dễ dàng chuyển giao cho đội ngũ doanh nghiệp.'
-                    ]
-                },
-                '4': {
-                    category: 'AI & Marketing',
-                    title: 'Hệ sinh thái Thương hiệu Cá nhân Tài chính & Tư duy',
-                    challenge: 'Xây dựng uy tín chuyên gia trong lĩnh vực tài chính – kinh doanh đòi hỏi nội dung sâu sắc, hình ảnh nhất quán và tần suất xuất hiện đều đặn.',
-                    execution: 'Sáng lập & định hướng nội dung thương hiệu quangminhfinancial: Kết hợp kiến thức tài chính thực chiến với thiết kế Infographic và video ngắn ứng dụng AI.',
-                    impact: [
-                        'Định vị rõ nét hình ảnh Cố vấn Tài chính & Chiến lược Kinh doanh chuyên nghiệp.',
-                        'Tạo nguồn kết nối khách hàng và đối tác tự nhiên, chất lượng cao.',
-                        'Lan tỏa tư duy quản trị tài chính cá nhân bài bản tới cộng đồng.'
-                    ]
-                },
-                '5': {
-                    category: 'Quản trị & Kinh doanh',
-                    title: 'Chuỗi Sự kiện Xúc tiến Thương mại Song phương Việt – Hàn',
-                    challenge: 'Doanh nghiệp Việt Nam và Hàn Quốc gặp rào cản ngôn ngữ, văn hóa kinh doanh và thiếu cầu nối tin cậy để tìm kiếm đối tác phân phối.',
-                    execution: 'Vai trò Điều phối Xúc tiến Thương mại (2017 – 2018): Lập kế hoạch, kết nối lịch làm việc 1-1 (B2B Matching) và điều hành trực tiếp các hội nghị giao thương.',
-                    impact: [
-                        'Kết nối thành công nhiều doanh nghiệp hai nước ký kết hợp tác thương mại.',
-                        'Đảm bảo quy chuẩn tổ chức sự kiện quốc tế chuyên nghiệp, chỉn chu.',
-                        'Mở rộng mạng lưới đối tác doanh nghiệp đa ngành tại thị trường Việt – Hàn.'
-                    ]
-                },
-                '6': {
-                    category: 'Quản trị & Kinh doanh',
-                    title: 'Vận hành Trung tâm Ngoại ngữ – Tin học & Khảo thí Chứng chỉ',
-                    challenge: 'Tổ chức các kỳ thi chứng chỉ quy mô lớn đòi hỏi quy trình chặt chẽ, minh bạch và phối hợp nhịp nhàng giữa giảng viên, học viên và hội đồng thi.',
-                    execution: 'Vai trò Quản lý Trung tâm (2019 – 2020): Điều hành toàn diện lịch đào tạo, kiểm soát chất lượng đầu ra và tổ chức các đợt khảo thí – cấp chứng chỉ định kỳ.',
-                    impact: [
-                        'Tổ chức thành công hàng loạt kỳ thi sát hạch quy mô lớn với độ chính xác cao.',
-                        'Nâng cao tỷ lệ học viên đạt chuẩn chứng chỉ ngay từ lần thi đầu tiên.',
-                        'Tối ưu hiệu suất vận hành và uy tín thương hiệu của trung tâm.'
-                    ]
+            // 7. Đa ngôn ngữ (VI / EN / DE) & Hộp thoại chi tiết dự án
+            const I18N = {
+            "vi": {
+                        "page_title": "quangminhfinancial | Tạ Quang Minh — Cố vấn Tài chính & Chiến lược Doanh nghiệp",
+                        "brand_sub": "Tạ Quang Minh Advisory",
+                        "nav_about": "Giới thiệu",
+                        "nav_expertise": "Năng lực",
+                        "nav_experience": "Kinh nghiệm",
+                        "nav_projects": "Dự án",
+                        "nav_contact": "Liên hệ",
+                        "nav_call": "Gọi 0876 768 899",
+                        "hero_badge": "QUANGMINHFINANCIAL • TÀI CHÍNH • CHIẾN LƯỢC AI",
+                        "hero_role": "Cố vấn Tài chính Độc lập & Chiến lược Tăng trưởng Doanh nghiệp",
+                        "hero_bio": "Hơn <strong class=\"text-slate-100 font-semibold\">10 năm kinh nghiệm</strong> điều hành doanh nghiệp, phát triển giáo dục, xúc tiến thương mại quốc tế, tư vấn đầu tư đa tài sản (quỹ quốc tế, chứng khoán, tài sản số) và tiên phong ứng dụng <strong class=\"text-slate-100 font-semibold\">AI trong Sales &amp; Marketing</strong>.",
+                        "hero_cta_consult": "Liên hệ tư vấn",
+                        "hero_call_now": "Gọi ngay: 0876 768 899",
+                        "stat_1_lbl": "Năm kinh nghiệm",
+                        "stat_2_lbl": "Văn phòng sáng lập (HN & TP.HCM)",
+                        "stat_3_lbl": "Thị trường đầu tư",
+                        "stat_4_lbl": "Hệ thống Marketing",
+                        "portrait_role": "quangminhfinancial • Cố vấn Độc lập",
+                        "comp_eyebrow": "Năng lực cốt lõi",
+                        "comp_heading": "Ba trụ cột tư vấn & điều hành thực chiến",
+                        "p1_title": "Tư vấn Tài chính & Đầu tư Độc lập",
+                        "p1_desc": "Phân bổ danh mục quỹ quốc tế, chứng khoán Việt Nam & tài sản số; quản trị rủi ro và hoạch định tài chính cá nhân bền vững theo chu kỳ kinh tế.",
+                        "p1_tag1": "Quỹ quốc tế",
+                        "p1_tag2": "Chứng khoán VN",
+                        "p1_tag3": "Tài sản số",
+                        "p2_title": "Quản trị Điều hành & Phát triển Kinh doanh",
+                        "p2_desc": "Thiết lập vận hành văn phòng, xây dựng đội ngũ Sales, tổ chức sự kiện xúc tiến thương mại và mở rộng mạng lưới thị trường Bắc – Nam.",
+                        "p2_tag1": "Vận hành chi nhánh",
+                        "p2_tag2": "Hệ thống Sales",
+                        "p2_tag3": "Giao thương B2B",
+                        "p3_title": "Marketing & Hệ thống Nội dung AI",
+                        "p3_desc": "Xây dựng thương hiệu cá nhân & doanh nghiệp, sản xuất video ngắn và infographic chuyển đổi cao bằng quy trình công nghệ AI hiện đại.",
+                        "p3_tag1": "Personal Branding",
+                        "p3_tag2": "AI Video & Visual",
+                        "p3_tag3": "Tối ưu chuyển đổi",
+                        "exp_eyebrow": "Hành trình sự nghiệp",
+                        "exp_heading": "Các cột mốc lãnh đạo & phát triển",
+                        "exp_sub": "Hơn một thập kỷ trực tiếp sáng lập, điều hành doanh nghiệp và tư vấn chuyên sâu.",
+                        "m1_date": "2022 – Hiện tại",
+                        "m1_title": "Cố vấn Tài chính & Đầu tư Độc lập | Chuyên gia Sales, Marketing & AI Content",
+                        "m1_desc": "Hoạch định danh mục đầu tư đa kênh (quỹ quốc tế, chứng khoán, tài sản số) và xây dựng hệ thống truyền thông, video bán hàng ứng dụng AI cho doanh nghiệp.",
+                        "m1_side": "Tài chính • AI Marketing",
+                        "m2_side": "Hà Nội & TP. Hồ Chí Minh",
+                        "m2_title": "Nhà sáng lập & Điều hành — 2 Văn phòng Tuyển sinh Giáo dục",
+                        "m2_desc": "Trực tiếp thành lập, xây dựng đội ngũ tư vấn và điều hành đồng thời 2 văn phòng tuyển sinh tại Hà Nội và TP. Hồ Chí Minh.",
+                        "m3_title": "Quản lý Trung tâm Ngoại ngữ & Tin học",
+                        "m3_desc": "Điều hành hoạt động đào tạo, kiểm soát chất lượng giảng dạy và trực tiếp tổ chức khảo thí, cấp chứng chỉ Ngoại ngữ & Tin học.",
+                        "m3_side": "Giáo dục & Khảo thí",
+                        "m4_side": "Công ty TNHH TM DV SPT",
+                        "m4_title": "Trưởng phòng Kinh doanh — Công ty TNHH TM DV SPT",
+                        "m4_desc": "Phụ trách phát triển kinh doanh, xây dựng đội ngũ bán hàng, triển khai các dịch vụ tổ chức sự kiện, kinh doanh du lịch và chiến dịch marketing của doanh nghiệp.",
+                        "m5_title": "Điều phối Xúc tiến Thương mại & Sự kiện — Doanh nghiệp Việt – Hàn",
+                        "m5_desc": "Tổ chức các hội nghị kết nối giao thương song phương (B2B Matching), hỗ trợ doanh nghiệp Việt Nam và Hàn Quốc mở rộng hợp tác.",
+                        "m5_side": "Giao thương Quốc tế",
+                        "m6_title": "Quản trị Truyền thông & Cộng đồng — Dự án Game Mobile tại VTC Game",
+                        "m6_desc": "Vận hành kênh truyền thông số, phát triển cộng đồng người chơi và phối hợp triển khai sự kiện ra mắt sản phẩm Game Mobile.",
+                        "edu_eyebrow": "Nền tảng Học vấn",
+                        "edu_degree": "Cử nhân Tài chính Doanh nghiệp (Bằng Khá)",
+                        "edu_school": "Đại học Kinh tế Kỹ thuật Công nghiệp (UNETI)",
+                        "edu_year": "Tốt nghiệp 2016",
+                        "proj_eyebrow": "Dự án tiêu biểu",
+                        "proj_heading": "Dấu ấn triển khai & Giá trị thực tế",
+                        "filter_all": "Tất cả",
+                        "filter_finance": "Tài chính & Đầu tư",
+                        "filter_business": "Quản trị & Kinh doanh",
+                        "filter_ai": "AI & Marketing",
+                        "pj_view_case": "Xem phân tích dự án",
+                        "pj1_title": "Tư vấn Phân bổ Danh mục Đầu tư Đa tài sản",
+                        "pj1_desc": "Hoạch định cấu trúc tài sản cân bằng giữa quỹ quốc tế, chứng khoán Việt Nam và tài sản số theo khẩu vị rủi ro của từng nhà đầu tư.",
+                        "pj2_loc": "Hà Nội & TP.HCM",
+                        "pj2_title": "Sáng lập & Điều hành 2 Văn phòng Tuyển sinh Bắc – Nam",
+                        "pj2_desc": "Thiết lập mô hình vận hành, tuyển dụng đội ngũ và chuẩn hóa quy trình tư vấn chuyển đổi học viên tại hai thị trường lớn nhất cả nước.",
+                        "pj3_title": "Chiến dịch Video Quảng bá & Marketing Bán lẻ Ứng dụng AI",
+                        "pj3_desc": "Xây dựng quy trình sản xuất video ngắn và hình ảnh thương mại bằng AI, tối ưu chi phí sáng tạo và gia tăng tỷ lệ chuyển đổi đơn hàng.",
+                        "pj4_title": "Hệ sinh thái Thương hiệu Cá nhân Tài chính & Tư duy",
+                        "pj4_desc": "Phát triển chuỗi nội dung chuyên sâu về tài chính cá nhân, đầu tư và tư duy kinh doanh qua Infographic & Reels đa nền tảng.",
+                        "pj5_title": "Chuỗi Sự kiện Xúc tiến Thương mại Song phương Việt – Hàn",
+                        "pj5_desc": "Điều phối chương trình kết nối giao thương B2B giữa doanh nghiệp Việt Nam và Hàn Quốc, thúc đẩy ký kết hợp tác phân phối.",
+                        "pj6_title": "Vận hành Trung tâm Ngoại ngữ – Tin học & Khảo thí Chứng chỉ",
+                        "pj6_desc": "Quản trị toàn bộ quy trình đào tạo, tổ chức các kỳ thi sát hạch và cấp chứng chỉ chuẩn hóa với quy mô hàng nghìn thí sinh.",
+                        "contact_eyebrow": "Liên hệ & Hợp tác",
+                        "contact_heading": "Kết nối trực tiếp",
+                        "contact_intro": "Trao đổi về tư vấn danh mục đầu tư, chiến lược phát triển doanh nghiệp hoặc triển khai hệ thống Sales &amp; Marketing ứng dụng AI cùng <strong class=\"text-slate-200\">quangminhfinancial</strong>.",
+                        "contact_phone_lbl": "Số điện thoại / Zalo",
+                        "btn_call_short": "Gọi",
+                        "btn_copy": "Sao chép",
+                        "contact_email_lbl": "Email công việc",
+                        "btn_send_mail": "Gửi mail",
+                        "contact_fb_val": "Tạ Quang Minh (Facebook cá nhân)",
+                        "contact_loc_lbl": "Địa điểm",
+                        "contact_loc_val": "Hà Nội, Việt Nam",
+                        "form_title": "Gửi yêu cầu trao đổi",
+                        "form_sub": "Vui lòng để lại thông tin, tôi sẽ phản hồi trong vòng 24 giờ làm việc.",
+                        "form_name_lbl": "Họ và tên",
+                        "form_name_ph": "Nguyễn Văn A",
+                        "form_contact_lbl": "Email / Số điện thoại",
+                        "form_contact_ph": "09xx xxx xxx hoặc email",
+                        "form_topic_lbl": "Lĩnh vực quan tâm",
+                        "opt_finance": "Tư vấn Tài chính & Đầu tư Độc lập",
+                        "opt_business": "Quản trị Điều hành & Phát triển Kinh doanh",
+                        "opt_ai": "Marketing & Hệ thống Nội dung AI",
+                        "opt_other": "Hợp tác chiến lược khác",
+                        "form_msg_lbl": "Nội dung trao đổi",
+                        "form_msg_ph": "Mô tả ngắn gọn mục tiêu hoặc vấn đề bạn muốn thảo luận...",
+                        "form_submit_btn": "Gửi yêu cầu ngay",
+                        "form_ok_title": "Đã tiếp nhận yêu cầu thành công!",
+                        "form_ok_desc": "Cảm ơn bạn đã kết nối với quangminhfinancial. Anh Tạ Quang Minh sẽ phản hồi sớm nhất.",
+                        "back_top": "Lên đầu trang",
+                        "modal_challenge_lbl": "Bối cảnh & Thách thức",
+                        "modal_exec_lbl": "Vai trò & Triển khai",
+                        "modal_impact_lbl": "Kết quả & Tác động",
+                        "modal_close": "Đóng",
+                        "modal_discuss": "Trao đổi dự án tương tự",
+                        "toast_copied_phone": "Đã sao chép số điện thoại: ",
+                        "toast_copied_email": "Đã sao chép email: ",
+                        "toast_copy_manual": "Vui lòng sao chép thủ công: ",
+                        "toast_form_sent": "Yêu cầu trao đổi của bạn đã được gửi thành công!",
+                        "toast_lang_switched": "Đã chuyển sang Tiếng Việt"
+            },
+            "en": {
+                        "page_title": "quangminhfinancial | Ta Quang Minh — Independent Financial Advisor & Corporate Strategist",
+                        "brand_sub": "Ta Quang Minh Advisory",
+                        "nav_about": "About",
+                        "nav_expertise": "Expertise",
+                        "nav_experience": "Experience",
+                        "nav_projects": "Projects",
+                        "nav_contact": "Contact",
+                        "nav_call": "Call 0876 768 899",
+                        "hero_badge": "QUANGMINHFINANCIAL • FINANCE • AI STRATEGY",
+                        "hero_role": "Independent Financial Advisor & Corporate Growth Strategist",
+                        "hero_bio": "Over <strong class=\"text-slate-100 font-semibold\">10 years of leadership experience</strong> in corporate operations, education management, international trade promotion, multi-asset investment advisory (global funds, equities, digital assets), and pioneering <strong class=\"text-slate-100 font-semibold\">AI-driven Sales &amp; Marketing systems</strong>.",
+                        "hero_cta_consult": "Schedule a Consultation",
+                        "hero_call_now": "Call Now: 0876 768 899",
+                        "stat_1_lbl": "Years of Experience",
+                        "stat_2_lbl": "Founded Offices (Hanoi & HCMC)",
+                        "stat_3_lbl": "Asset Classes & Markets",
+                        "stat_4_lbl": "Marketing Architecture",
+                        "portrait_role": "quangminhfinancial • Principal Advisor",
+                        "comp_eyebrow": "Core Competencies",
+                        "comp_heading": "Three Pillars of Advisory & Executive Execution",
+                        "p1_title": "Independent Financial & Investment Advisory",
+                        "p1_desc": "Strategic multi-asset portfolio allocation across global funds, Vietnamese equities & digital assets; disciplined risk management and long-term personal wealth planning across market cycles.",
+                        "p1_tag1": "Global Funds",
+                        "p1_tag2": "Vietnam Equities",
+                        "p1_tag3": "Digital Assets",
+                        "p2_title": "Executive Management & Business Development",
+                        "p2_desc": "End-to-end branch setup, high-performing sales team building, bilateral B2B trade promotion conferences, and nationwide North–South market expansion.",
+                        "p2_tag1": "Branch Operations",
+                        "p2_tag2": "Sales Systems",
+                        "p2_tag3": "B2B Trade Matching",
+                        "p3_title": "AI-Powered Marketing & Content Systems",
+                        "p3_desc": "Executive personal & corporate branding, producing high-converting short-form video campaigns and visual infographics powered by modern generative AI workflows.",
+                        "p3_tag1": "Personal Branding",
+                        "p3_tag2": "AI Video & Visuals",
+                        "p3_tag3": "Conversion Optimization",
+                        "exp_eyebrow": "Career Trajectory",
+                        "exp_heading": "Leadership & Growth Milestones",
+                        "exp_sub": "More than a decade of hands-on venture founding, executive management, and strategic advisory.",
+                        "m1_date": "2022 – Present",
+                        "m1_title": "Independent Financial & Investment Advisor | AI Sales & Marketing Strategist",
+                        "m1_desc": "Structuring multi-asset investment portfolios (global funds, equities, digital assets) and building AI-powered media & commercial video engines for enterprises.",
+                        "m1_side": "Finance • AI Marketing",
+                        "m2_side": "Hanoi & Ho Chi Minh City",
+                        "m2_title": "Founder & Managing Director — 2 Educational Admissions Offices",
+                        "m2_desc": "Founded, recruited advisory teams, and concurrently operated two flagship admissions offices in Hanoi and Ho Chi Minh City.",
+                        "m3_title": "Center Director — Foreign Languages & Informatics Institute",
+                        "m3_desc": "Directed academic operations, teaching quality assurance, and standardized certification testing & issuance for Foreign Languages and IT.",
+                        "m3_side": "Education & Testing",
+                        "m4_side": "SPT Trading & Services Co., Ltd.",
+                        "m4_title": "Head of Sales — SPT Trading & Services Co., Ltd.",
+                        "m4_desc": "Spearheaded business development, built sales teams, and executed corporate event management, travel services, and integrated marketing campaigns.",
+                        "m5_title": "Trade Promotion & Event Coordinator — Vietnam–Korea Enterprises",
+                        "m5_desc": "Organized bilateral B2B trade matching conferences, facilitating strategic distribution partnerships between Vietnamese and South Korean enterprises.",
+                        "m5_side": "International Trade",
+                        "m6_title": "Communications & Community Manager — Mobile Game Division at VTC Game",
+                        "m6_desc": "Managed digital media channels, scaled player communities, and coordinated flagship mobile game launch events.",
+                        "edu_eyebrow": "Academic Background",
+                        "edu_degree": "Bachelor of Corporate Finance (With Distinction)",
+                        "edu_school": "University of Economics – Technology for Industries (UNETI)",
+                        "edu_year": "Graduated 2016",
+                        "proj_eyebrow": "Selected Engagements",
+                        "proj_heading": "Execution Track Record & Real-World Impact",
+                        "filter_all": "All",
+                        "filter_finance": "Finance & Investment",
+                        "filter_business": "Management & Business",
+                        "filter_ai": "AI & Marketing",
+                        "pj_view_case": "View Case Analysis",
+                        "pj1_title": "Multi-Asset Investment Portfolio Allocation Advisory",
+                        "pj1_desc": "Structuring balanced capital allocation across global funds, Vietnamese equities, and digital assets tailored to each investor's risk profile.",
+                        "pj2_loc": "Hanoi & HCMC",
+                        "pj2_title": "Founding & Scaling 2 North–South Admissions Offices",
+                        "pj2_desc": "Designed the operating model, recruited sales teams, and standardized student conversion workflows across Vietnam's two largest metropolitan markets.",
+                        "pj3_title": "AI-Driven Commercial Video & Retail Marketing Campaigns",
+                        "pj3_desc": "Engineered generative AI pipelines for short-form video and commercial product visuals, cutting creative costs while boosting order conversion rates.",
+                        "pj4_title": "Financial & Executive Mindset Personal Brand Ecosystem",
+                        "pj4_desc": "Developed an in-depth multi-platform content series on personal finance, investing, and business strategy via AI-assisted Infographics & Reels.",
+                        "pj5_title": "Vietnam–Korea Bilateral B2B Trade Promotion Series",
+                        "pj5_desc": "Coordinated executive B2B matching programs connecting Vietnamese and South Korean enterprises to secure cross-border distribution agreements.",
+                        "pj6_title": "Language & IT Center Operations & Certification Testing",
+                        "pj6_desc": "Managed end-to-end training curricula, standardized examination boards, and certification issuance for thousands of candidates.",
+                        "contact_eyebrow": "Contact & Partnership",
+                        "contact_heading": "Direct Executive Inquiry",
+                        "contact_intro": "Discuss portfolio advisory, corporate growth strategy, or deploying AI-powered Sales &amp; Marketing systems with <strong class=\"text-slate-200\">quangminhfinancial</strong>.",
+                        "contact_phone_lbl": "Phone / Zalo",
+                        "btn_call_short": "Call",
+                        "btn_copy": "Copy",
+                        "contact_email_lbl": "Business Email",
+                        "btn_send_mail": "Email",
+                        "contact_fb_val": "Ta Quang Minh (Personal Profile)",
+                        "contact_loc_lbl": "Location",
+                        "contact_loc_val": "Hanoi, Vietnam",
+                        "form_title": "Send an Inquiry",
+                        "form_sub": "Leave your details below and I will respond within 24 business hours.",
+                        "form_name_lbl": "Full Name",
+                        "form_name_ph": "Johnathan Doe",
+                        "form_contact_lbl": "Email / Phone Number",
+                        "form_contact_ph": "+84 ... or your@email.com",
+                        "form_topic_lbl": "Area of Interest",
+                        "opt_finance": "Independent Financial & Investment Advisory",
+                        "opt_business": "Executive Management & Business Development",
+                        "opt_ai": "AI Marketing & Content Systems",
+                        "opt_other": "Other Strategic Partnership",
+                        "form_msg_lbl": "Message / Objectives",
+                        "form_msg_ph": "Briefly describe the goals or challenges you would like to discuss...",
+                        "form_submit_btn": "Submit Inquiry",
+                        "form_ok_title": "Inquiry Received Successfully!",
+                        "form_ok_desc": "Thank you for connecting with quangminhfinancial. Ta Quang Minh will respond shortly.",
+                        "back_top": "Back to Top",
+                        "modal_challenge_lbl": "Context & Challenge",
+                        "modal_exec_lbl": "Role & Execution",
+                        "modal_impact_lbl": "Key Outcomes & Impact",
+                        "modal_close": "Close",
+                        "modal_discuss": "Discuss a Similar Engagement",
+                        "toast_copied_phone": "Copied phone number: ",
+                        "toast_copied_email": "Copied email address: ",
+                        "toast_copy_manual": "Please copy manually: ",
+                        "toast_form_sent": "Your inquiry has been submitted successfully!",
+                        "toast_lang_switched": "Switched language to English"
+            },
+            "de": {
+                        "page_title": "quangminhfinancial | Ta Quang Minh — Unabhängiger Finanzberater & Unternehmensstratege",
+                        "brand_sub": "Ta Quang Minh Advisory",
+                        "nav_about": "Profil",
+                        "nav_expertise": "Kompetenzen",
+                        "nav_experience": "Werdegang",
+                        "nav_projects": "Projekte",
+                        "nav_contact": "Kontakt",
+                        "nav_call": "Anrufen 0876 768 899",
+                        "hero_badge": "QUANGMINHFINANCIAL • FINANZEN • KI-STRATEGIE",
+                        "hero_role": "Unabhängiger Finanzberater & Stratege für Unternehmenswachstum",
+                        "hero_bio": "Über <strong class=\"text-slate-100 font-semibold\">10 Jahre Führungserfahrung</strong> in Unternehmensleitung, Bildungsmanagement, internationaler Handelsförderung, Multi-Asset-Anlageberatung (internationale Fonds, Aktien, digitale Vermögenswerte) sowie als Vorreiter für <strong class=\"text-slate-100 font-semibold\">KI-gestützte Vertriebs- &amp; Marketingsysteme</strong>.",
+                        "hero_cta_consult": "Beratung anfragen",
+                        "hero_call_now": "Jetzt anrufen: 0876 768 899",
+                        "stat_1_lbl": "Jahre Erfahrung",
+                        "stat_2_lbl": "Gegründete Büros (Hanoi & HCMC)",
+                        "stat_3_lbl": "Anlagemärkte",
+                        "stat_4_lbl": "Marketing-Systeme",
+                        "portrait_role": "quangminhfinancial • Chefberater",
+                        "comp_eyebrow": "Kernkompetenzen",
+                        "comp_heading": "Drei Säulen praxisnaher Beratung & Unternehmensführung",
+                        "p1_title": "Unabhängige Finanz- & Anlageberatung",
+                        "p1_desc": "Strategische Multi-Asset-Portfolioallokation über internationale Fonds, vietnamesische Aktien & digitale Assets; Risikomanagement und nachhaltige Vermögensplanung über Konjunkturzyklen hinweg.",
+                        "p1_tag1": "Internationale Fonds",
+                        "p1_tag2": "Aktien Vietnam",
+                        "p1_tag3": "Digitale Assets",
+                        "p2_title": "Unternehmensführung & Geschäftsentwicklung",
+                        "p2_desc": "Aufbau von Niederlassungen, Entwicklung leistungsstarker Vertriebsteams, Organisation bilateraler B2B-Handelskonferenzen und landesweite Marktexpansion.",
+                        "p2_tag1": "Standortleitung",
+                        "p2_tag2": "Vertriebssysteme",
+                        "p2_tag3": "B2B-Handel",
+                        "p3_title": "KI-gestütztes Marketing & Content-Systeme",
+                        "p3_desc": "Aufbau starker Personen- & Unternehmensmarken sowie Produktion konversionsstarker Kurzvideos und Infografiken mithilfe moderner KI-Workflows.",
+                        "p3_tag1": "Personal Branding",
+                        "p3_tag2": "KI-Video & Visuals",
+                        "p3_tag3": "Konversionsoptimierung",
+                        "exp_eyebrow": "Beruflicher Werdegang",
+                        "exp_heading": "Meilensteine in Führung & Strategie",
+                        "exp_sub": "Mehr als ein Jahrzehnt Erfahrung in Unternehmensgründung, operativer Leitung und strategischer Beratung.",
+                        "m1_date": "2022 – Heute",
+                        "m1_title": "Unabhängiger Finanz- & Anlageberater | Experte für Vertrieb, Marketing & KI-Content",
+                        "m1_desc": "Strukturierung von Multi-Asset-Portfolios (internationale Fonds, Aktien, digitale Assets) sowie Aufbau KI-gestützter Medien- und Verkaufsvideosysteme für Unternehmen.",
+                        "m1_side": "Finanzen • KI-Marketing",
+                        "m2_side": "Hanoi & Ho-Chi-Minh-Stadt",
+                        "m2_title": "Gründer & Geschäftsführer — 2 Bildungsberatungsbüros",
+                        "m2_desc": "Direkte Gründung, Teamaufbau und gleichzeitige Leitung von zwei Studienberatungs- und Zulassungsbüros in Hanoi und Ho-Chi-Minh-Stadt.",
+                        "m3_title": "Zentrumsleiter — Institut für Fremdsprachen & Informatik",
+                        "m3_desc": "Gesamtleitung des Lehrbetriebs, Qualitätssicherung der Ausbildung sowie Organisation standardisierter Zertifikatsprüfungen.",
+                        "m3_side": "Bildung & Prüfungswesen",
+                        "m4_side": "SPT Trading & Services GmbH",
+                        "m4_title": "Vertriebsleiter — SPT Trading & Services Co., Ltd.",
+                        "m4_desc": "Verantwortlich für Geschäftsentwicklung, Aufbau des Vertriebsteams sowie Umsetzung von Event-, Tourismus- und Marketingkampagnen.",
+                        "m5_title": "Koordinator für Handelsförderung & Events — Vietnam–Korea Wirtschaft",
+                        "m5_desc": "Organisation bilateraler B2B-Matching-Konferenzen zur Förderung strategischer Vertriebspartnerschaften zwischen vietnamesischen und südkoreanischen Unternehmen.",
+                        "m5_side": "Außenhandel B2B",
+                        "m6_title": "Kommunikations- & Community-Manager — Mobile-Games bei VTC Game",
+                        "m6_desc": "Steuerung digitaler Medienkanäle, Aufbau der Spieler-Community und Koordination von Produktlaunch-Events im Mobile-Gaming-Sektor.",
+                        "edu_eyebrow": "Akademischer Hintergrund",
+                        "edu_degree": "Bachelor in Unternehmensfinanzierung (Prädikatsexamen)",
+                        "edu_school": "Universität für Wirtschaft und Industrietechnik (UNETI)",
+                        "edu_year": "Abschluss 2016",
+                        "proj_eyebrow": "Ausgewählte Projekte",
+                        "proj_heading": "Praxiserfolge & Messbarer Mehrwert",
+                        "filter_all": "Alle",
+                        "filter_finance": "Finanzen & Investment",
+                        "filter_business": "Management & Vertrieb",
+                        "filter_ai": "KI & Marketing",
+                        "pj_view_case": "Projektanalyse ansehen",
+                        "pj1_title": "Beratung zur Multi-Asset-Portfolioallokation",
+                        "pj1_desc": "Entwicklung ausgewogener Vermögensstrukturen aus internationalen Fonds, vietnamesischen Aktien und digitalen Assets gemäß individuellem Risikoprofil.",
+                        "pj2_loc": "Hanoi & HCMC",
+                        "pj2_title": "Gründung & Leitung von 2 Nord–Süd-Zulassungsbüros",
+                        "pj2_desc": "Aufbau des Betriebsmodells, Rekrutierung von Beratungsteams und Standardisierung der Konversionsprozesse in den beiden größten Märkten Vietnams.",
+                        "pj3_title": "KI-gestützte Werbevideo- & Einzelhandels-Kampagnen",
+                        "pj3_desc": "Aufbau generativer KI-Produktionsprozesse für Kurzvideos und Produktvisualisierungen zur Senkung der Kreativkosten und Steigerung der Bestellrate.",
+                        "pj4_title": "Personal-Branding-Ökosystem für Finanzen & Mindset",
+                        "pj4_desc": "Entwicklung fundierter Content-Serien zu privater Finanzplanung, Investment und Unternehmerdenken über plattformübergreifende Infografiken & Reels.",
+                        "pj5_title": "Bilaterale B2B-Handelsförderungsreihe Vietnam – Südkorea",
+                        "pj5_desc": "Koordination von 1:1-B2B-Matching-Programmen zwischen vietnamesischen und koreanischen Unternehmen zum Abschluss von Vertriebskooperationen.",
+                        "pj6_title": "Leitung eines Sprach- & IT-Zentrums inkl. Zertifikatsprüfungen",
+                        "pj6_desc": "Steuerung sämtlicher Ausbildungsprozesse sowie Durchführung standardisierter Zertifikatsprüfungen für mehrere tausend Teilnehmende.",
+                        "contact_eyebrow": "Kontakt & Kooperation",
+                        "contact_heading": "Direkter Austausch",
+                        "contact_intro": "Sprechen Sie mit <strong class=\"text-slate-200\">quangminhfinancial</strong> über Portfolioberatung, Wachstumsstrategien oder die Einführung KI-gestützter Vertriebs- &amp; Marketingsysteme.",
+                        "contact_phone_lbl": "Telefon / Zalo",
+                        "btn_call_short": "Anruf",
+                        "btn_copy": "Kopieren",
+                        "contact_email_lbl": "Geschäftliche E-Mail",
+                        "btn_send_mail": "E-Mail",
+                        "contact_fb_val": "Ta Quang Minh (Persönliches Profil)",
+                        "contact_loc_lbl": "Standort",
+                        "contact_loc_val": "Hanoi, Vietnam",
+                        "form_title": "Beratungsanfrage senden",
+                        "form_sub": "Hinterlassen Sie Ihre Nachricht – ich melde mich innerhalb von 24 Geschäftsstunden zurück.",
+                        "form_name_lbl": "Vollständiger Name",
+                        "form_name_ph": "Max Mustermann",
+                        "form_contact_lbl": "E-Mail / Telefonnummer",
+                        "form_contact_ph": "+49 ... oder ihre@email.de",
+                        "form_topic_lbl": "Themenbereich",
+                        "opt_finance": "Unabhängige Finanz- & Anlageberatung",
+                        "opt_business": "Unternehmensführung & Geschäftsentwicklung",
+                        "opt_ai": "KI-Marketing & Content-Systeme",
+                        "opt_other": "Sonstige strategische Kooperation",
+                        "form_msg_lbl": "Ihre Nachricht",
+                        "form_msg_ph": "Beschreiben Sie kurz Ihr Ziel oder Ihr Anliegen...",
+                        "form_submit_btn": "Anfrage absenden",
+                        "form_ok_title": "Anfrage erfolgreich eingegangen!",
+                        "form_ok_desc": "Vielen Dank für Ihre Kontaktaufnahme mit quangminhfinancial. Ta Quang Minh wird sich zeitnah bei Ihnen melden.",
+                        "back_top": "Nach oben",
+                        "modal_challenge_lbl": "Ausgangslage & Herausforderung",
+                        "modal_exec_lbl": "Rolle & Umsetzung",
+                        "modal_impact_lbl": "Ergebnisse & Wirkung",
+                        "modal_close": "Schließen",
+                        "modal_discuss": "Ähnliches Projekt besprechen",
+                        "toast_copied_phone": "Telefonnummer kopiert: ",
+                        "toast_copied_email": "E-Mail-Adresse kopiert: ",
+                        "toast_copy_manual": "Bitte manuell kopieren: ",
+                        "toast_form_sent": "Ihre Anfrage wurde erfolgreich übermittelt!",
+                        "toast_lang_switched": "Sprache auf Deutsch umgestellt"
+            }
+};
+            const PROJECT_DETAILS_I18N = {
+            "vi": {
+                        "1": {
+                                    "category": "Tài chính & Đầu tư",
+                                    "title": "Tư vấn Phân bổ Danh mục Đầu tư Đa tài sản",
+                                    "challenge": "Nhiều nhà đầu tư cá nhân gặp rủi ro tập trung vốn vào một kênh duy nhất và bị chi phối bởi tâm lý ngắn hạn khi thị trường biến động.",
+                                    "execution": "Vai trò Cố vấn Độc lập: Phân tích dòng tiền, mục tiêu tài chính dài hạn và thiết kế tỷ trọng phân bổ khoa học giữa Quỹ quốc tế, Chứng khoán Việt Nam và Tài sản số kèm kỷ luật tái cân bằng định kỳ.",
+                                    "impact": [
+                                                "Giúp khách hàng xây dựng danh mục đa dạng hóa, kiểm soát tốt rủi ro sụt giảm vốn.",
+                                                "Chuẩn hóa kỷ luật đầu tư dựa trên dữ liệu vĩ mô thay vì cảm xúc thị trường.",
+                                                "Duy trì hiệu suất tăng trưởng tài sản bền vững qua nhiều chu kỳ kinh tế."
+                                    ]
+                        },
+                        "2": {
+                                    "category": "Quản trị & Kinh doanh",
+                                    "title": "Sáng lập & Điều hành 2 Văn phòng Tuyển sinh Bắc – Nam",
+                                    "challenge": "Thị trường giáo dục cạnh tranh gay gắt, đòi hỏi mô hình vận hành linh hoạt để mở rộng đồng thời tại cả Hà Nội và TP. Hồ Chí Minh.",
+                                    "execution": "Vai trò Nhà sáng lập & Điều hành (2020 – 2022): Trực tiếp thiết lập cơ sở, tuyển dụng – đào tạo đội ngũ tư vấn và chuẩn hóa quy trình chăm sóc học viên khép kín.",
+                                    "impact": [
+                                                "Vận hành ổn định đồng thời 2 văn phòng trọng điểm tại Hà Nội & TP.HCM.",
+                                                "Nâng cao rõ rệt tỷ lệ chuyển đổi học viên nhờ kịch bản tư vấn bài bản.",
+                                                "Xây dựng đội ngũ kinh doanh chủ động, tự vận hành hiệu quả."
+                                    ]
+                        },
+                        "3": {
+                                    "category": "AI & Marketing",
+                                    "title": "Chiến dịch Video Quảng bá & Marketing Bán lẻ Ứng dụng AI",
+                                    "challenge": "Chi phí sản xuất hình ảnh và video quảng cáo truyền thống cao, tốc độ thử nghiệm nội dung chậm khiến chiến dịch khó tối ưu chuyển đổi.",
+                                    "execution": "Vai trò Chuyên gia AI Marketing: Ứng dụng chuỗi công cụ AI tạo sinh để sản xuất video ngắn (Reels/TikTok), hình ảnh sản phẩm cao cấp và kịch bản bán hàng đa biến thể.",
+                                    "impact": [
+                                                "Giảm 60% chi phí và rút ngắn thời gian sản xuất nội dung quảng bá.",
+                                                "Tăng tần suất thử nghiệm sáng tạo, cải thiện trực tiếp tỷ lệ tương tác và chuyển đổi.",
+                                                "Chuẩn hóa quy trình Marketing AI dễ dàng chuyển giao cho đội ngũ doanh nghiệp."
+                                    ]
+                        },
+                        "4": {
+                                    "category": "AI & Marketing",
+                                    "title": "Hệ sinh thái Thương hiệu Cá nhân Tài chính & Tư duy",
+                                    "challenge": "Xây dựng uy tín chuyên gia trong lĩnh vực tài chính – kinh doanh đòi hỏi nội dung sâu sắc, hình ảnh nhất quán và tần suất xuất hiện đều đặn.",
+                                    "execution": "Sáng lập & định hướng nội dung thương hiệu quangminhfinancial: Kết hợp kiến thức tài chính thực chiến với thiết kế Infographic và video ngắn ứng dụng AI.",
+                                    "impact": [
+                                                "Định vị rõ nét hình ảnh Cố vấn Tài chính & Chiến lược Kinh doanh chuyên nghiệp.",
+                                                "Tạo nguồn kết nối khách hàng và đối tác tự nhiên, chất lượng cao.",
+                                                "Lan tỏa tư duy quản trị tài chính cá nhân bài bản tới cộng đồng."
+                                    ]
+                        },
+                        "5": {
+                                    "category": "Quản trị & Kinh doanh",
+                                    "title": "Chuỗi Sự kiện Xúc tiến Thương mại Song phương Việt – Hàn",
+                                    "challenge": "Doanh nghiệp Việt Nam và Hàn Quốc gặp rào cản ngôn ngữ, văn hóa kinh doanh và thiếu cầu nối tin cậy để tìm kiếm đối tác phân phối.",
+                                    "execution": "Vai trò Điều phối Xúc tiến Thương mại (2017 – 2018): Lập kế hoạch, kết nối lịch làm việc 1-1 (B2B Matching) và điều hành trực tiếp các hội nghị giao thương.",
+                                    "impact": [
+                                                "Kết nối thành công nhiều doanh nghiệp hai nước ký kết hợp tác thương mại.",
+                                                "Đảm bảo quy chuẩn tổ chức sự kiện quốc tế chuyên nghiệp, chỉn chu.",
+                                                "Mở rộng mạng lưới đối tác doanh nghiệp đa ngành tại thị trường Việt – Hàn."
+                                    ]
+                        },
+                        "6": {
+                                    "category": "Quản trị & Kinh doanh",
+                                    "title": "Vận hành Trung tâm Ngoại ngữ – Tin học & Khảo thí Chứng chỉ",
+                                    "challenge": "Tổ chức các kỳ thi chứng chỉ quy mô lớn đòi hỏi quy trình chặt chẽ, minh bạch và phối hợp nhịp nhàng giữa giảng viên, học viên và hội đồng thi.",
+                                    "execution": "Vai trò Quản lý Trung tâm (2019 – 2020): Điều hành toàn diện lịch đào tạo, kiểm soát chất lượng đầu ra và tổ chức các đợt khảo thí – cấp chứng chỉ định kỳ.",
+                                    "impact": [
+                                                "Tổ chức thành công hàng loạt kỳ thi sát hạch quy mô lớn với độ chính xác cao.",
+                                                "Nâng cao tỷ lệ học viên đạt chuẩn chứng chỉ ngay từ lần thi đầu tiên.",
+                                                "Tối ưu hiệu suất vận hành và uy tín thương hiệu của trung tâm."
+                                    ]
+                        }
+            },
+            "en": {
+                        "1": {
+                                    "category": "Finance & Investment",
+                                    "title": "Multi-Asset Investment Portfolio Allocation Advisory",
+                                    "challenge": "Many individual investors face concentration risk in a single asset class and react emotionally to short-term market volatility.",
+                                    "execution": "Independent Advisor Role: Analyzed cash flows and long-term wealth goals to architect disciplined allocations across Global Funds, Vietnam Equities, and Digital Assets with periodic rebalancing.",
+                                    "impact": [
+                                                "Built resilient, diversified portfolios with controlled drawdown risk.",
+                                                "Replaced emotional trading with macro-driven investment discipline.",
+                                                "Sustained consistent wealth compounding across multiple market cycles."
+                                    ]
+                        },
+                        "2": {
+                                    "category": "Management & Business",
+                                    "title": "Founding & Scaling 2 North–South Admissions Offices",
+                                    "challenge": "Intense competition in the education sector required an agile operating model capable of scaling simultaneously in Hanoi and Ho Chi Minh City.",
+                                    "execution": "Founder & Managing Director (2020 – 2022): Established both branches from scratch, recruited and trained advisory teams, and standardized end-to-end student conversion workflows.",
+                                    "impact": [
+                                                "Successfully operated two flagship branches in Hanoi & Ho Chi Minh City.",
+                                                "Significantly increased enrollment conversion rates via structured advisory playbooks.",
+                                                "Built self-sustaining, proactive regional sales teams."
+                                    ]
+                        },
+                        "3": {
+                                    "category": "AI & Marketing",
+                                    "title": "AI-Driven Commercial Video & Retail Marketing Campaigns",
+                                    "challenge": "High traditional production costs and slow creative turnaround made rapid A/B testing and conversion optimization difficult for retail brands.",
+                                    "execution": "AI Marketing Lead: Deployed generative AI pipelines to produce high-converting short-form videos (Reels/TikTok), studio-grade product visuals, and multi-variant sales scripts.",
+                                    "impact": [
+                                                "Reduced creative production costs by 60% while accelerating campaign launches.",
+                                                "Scaled creative testing velocity, directly lifting engagement and order conversions.",
+                                                "Delivered turnkey AI marketing SOPs easily adopted by in-house teams."
+                                    ]
+                        },
+                        "4": {
+                                    "category": "AI & Marketing",
+                                    "title": "Financial & Executive Mindset Personal Brand Ecosystem",
+                                    "challenge": "Establishing executive authority in finance and business requires deep analytical insights, cohesive visual identity, and consistent publishing cadence.",
+                                    "execution": "Founder & Content Strategist at quangminhfinancial: Combined real-world financial expertise with AI-enhanced Infographics and short-form video storytelling.",
+                                    "impact": [
+                                                "Positioned a clear, trusted executive identity in Financial & Business Advisory.",
+                                                "Generated high-intent organic inbound inquiries from clients and partners.",
+                                                "Promoted structured personal wealth management principles to a wide audience."
+                                    ]
+                        },
+                        "5": {
+                                    "category": "Management & Business",
+                                    "title": "Vietnam–Korea Bilateral B2B Trade Promotion Series",
+                                    "challenge": "Vietnamese and South Korean SMEs faced language barriers, business culture gaps, and lacked trusted channels to vet cross-border distribution partners.",
+                                    "execution": "Trade Promotion Coordinator (2017 – 2018): Planned executive summits, curated 1-on-1 B2B matching schedules, and directed on-site conference operations.",
+                                    "impact": [
+                                                "Facilitated numerous bilateral commercial MOUs and distribution agreements.",
+                                                "Delivered international-standard B2B summit execution.",
+                                                "Expanded cross-border corporate networks across multiple industries."
+                                    ]
+                        },
+                        "6": {
+                                    "category": "Management & Business",
+                                    "title": "Language & IT Center Operations & Certification Testing",
+                                    "challenge": "Administering large-scale certification exams demanded strict compliance, transparency, and seamless coordination across faculty, candidates, and exam boards.",
+                                    "execution": "Center Director (2019 – 2020): Directed academic schedules, learning outcome QA, and recurring standardized certification examinations.",
+                                    "impact": [
+                                                "Executed large-scale certification cohorts with high operational accuracy.",
+                                                "Improved first-attempt candidate pass rates through rigorous curriculum QA.",
+                                                "Strengthened institutional reputation and operational efficiency."
+                                    ]
+                        }
+            },
+            "de": {
+                        "1": {
+                                    "category": "Finanzen & Investment",
+                                    "title": "Beratung zur Multi-Asset-Portfolioallokation",
+                                    "challenge": "Viele Privatanleger unterliegen einem hohen Klumpenrisiko in nur einer Anlageklasse und lassen sich bei Marktvolatilität von kurzfristigen Emotionen leiten.",
+                                    "execution": "Rolle als Unabhängiger Berater: Analyse von Cashflows und langfristigen Vermögenszielen sowie Aufbau einer strukturierten Allokation aus internationalen Fonds, Aktien Vietnam und digitalen Assets inklusive regelmäßigem Rebalancing.",
+                                    "impact": [
+                                                "Aufbau breit diversifizierter Portfolios mit wirksamer Begrenzung von Verlustrisiken.",
+                                                "Etablierung daten- und makrobasierten Investierens statt emotionaler Entscheidungen.",
+                                                "Nachhaltiges Vermögenswachstum über verschiedene Wirtschaftszyklen hinweg."
+                                    ]
+                        },
+                        "2": {
+                                    "category": "Management & Vertrieb",
+                                    "title": "Gründung & Leitung von 2 Nord–Süd-Zulassungsbüros",
+                                    "challenge": "Ein stark umkämpfter Bildungsmarkt erforderte ein agiles Betriebsmodell für die gleichzeitige Expansion in Hanoi und Ho-Chi-Minh-Stadt.",
+                                    "execution": "Gründer & Geschäftsführer (2020 – 2022): Aufbau beider Standorte, Rekrutierung und Schulung der Beratungsteams sowie Standardisierung der gesamten Interessentenbetreuung.",
+                                    "impact": [
+                                                "Stabiler Parallelbetrieb zweier Kernstandorte in Hanoi & Ho-Chi-Minh-Stadt.",
+                                                "Deutliche Steigerung der Abschlussquote durch strukturierte Beratungsleitfäden.",
+                                                "Aufbau eigenverantwortlich arbeitender, leistungsstarker Vertriebsteams."
+                                    ]
+                        },
+                        "3": {
+                                    "category": "KI & Marketing",
+                                    "title": "KI-gestützte Werbevideo- & Einzelhandels-Kampagnen",
+                                    "challenge": "Hohe klassische Produktionskosten für Foto- und Videowerbung sowie langsame Testzyklen erschwerten die Konversionsoptimierung.",
+                                    "execution": "KI-Marketing-Spezialist: Einsatz generativer KI-Pipelines zur Erstellung von Kurzvideos (Reels/TikTok), hochwertigen Produktbildern und variantenreichen Verkaufsskripten.",
+                                    "impact": [
+                                                "Reduzierung der Content-Produktionskosten um 60 % bei deutlich kürzerer Time-to-Market.",
+                                                "Höhere Testfrequenz kreativer Formate mit direktem Anstieg von Interaktion und Umsatz.",
+                                                "Standardisierte KI-Marketing-Prozesse zur nahtlosen Übergabe an Unternehmensteams."
+                                    ]
+                        },
+                        "4": {
+                                    "category": "KI & Marketing",
+                                    "title": "Personal-Branding-Ökosystem für Finanzen & Mindset",
+                                    "challenge": "Der Aufbau nachhaltiger Expertenautorität im Finanz- und Unternehmensbereich erfordert tiefgehende Inhalte, konsistentes Design und hohe Veröffentlichungsdisziplin.",
+                                    "execution": "Gründer & Content-Stratege von quangminhfinancial: Verbindung praxisnaher Finanzexpertise mit KI-gestützten Infografiken und Kurzvideo-Formaten.",
+                                    "impact": [
+                                                "Klare Positionierung als professioneller Berater für Finanzen & Unternehmensstrategie.",
+                                                "Kontinuierlicher organischer Zugang zu qualifizierten Mandanten und Geschäftspartnern.",
+                                                "Vermittlung fundierter Finanzkompetenz an eine wachsende Community."
+                                    ]
+                        },
+                        "5": {
+                                    "category": "Management & Vertrieb",
+                                    "title": "Bilaterale B2B-Handelsförderungsreihe Vietnam – Südkorea",
+                                    "challenge": "Sprachbarrieren, kulturelle Unterschiede und fehlende Netzwerke erschwerten vietnamesischen und südkoreanischen Unternehmen die Suche nach Vertriebspartnern.",
+                                    "execution": "Koordinator für Handelsförderung (2017 – 2018): Konzeption, Planung individueller 1:1-B2B-Gespräche und operative Leitung bilateraler Wirtschaftskonferenzen.",
+                                    "impact": [
+                                                "Erfolgreiche Vermittlung zahlreicher Handels- und Vertriebskooperationen.",
+                                                "Professionelle Durchführung nach internationalen Konferenzstandards.",
+                                                "Nachhaltiger Ausbau branchenübergreifender Unternehmensnetzwerke zwischen Vietnam und Korea."
+                                    ]
+                        },
+                        "6": {
+                                    "category": "Management & Vertrieb",
+                                    "title": "Leitung eines Sprach- & IT-Zentrums inkl. Zertifikatsprüfungen",
+                                    "challenge": "Die Durchführung großangelegter Zertifikatsprüfungen erforderte höchste Transparenz, präzise Abläufe und enge Abstimmung mit den Prüfungskommissionen.",
+                                    "execution": "Zentrumsleiter (2019 – 2020): Gesamtverantwortung für Lehrpläne, Qualitätssicherung der Abschlüsse und regelmäßige Zertifizierungsprüfungen.",
+                                    "impact": [
+                                                "Reibungslose Organisation zahlreicher Großprüfungen mit höchster Genauigkeit.",
+                                                "Steigerung der Bestehensquote beim Erstantritt durch gezielte Qualitätskontrolle.",
+                                                "Stärkung der operativen Effizienz und der Markenreputation des Zentrums."
+                                    ]
+                        }
+            }
+};
+
+            const urlLang = new URLSearchParams(window.location.search).get('lang');
+            let currentLang = (urlLang && I18N[urlLang]) ? urlLang : (localStorage.getItem('qmf_lang') || 'vi');
+            if (!I18N[currentLang]) currentLang = 'vi';
+            let activeModalProjectId = null;
+
+            function applyLanguage(lang, notify = false) {
+                if (!I18N[lang]) return;
+                currentLang = lang;
+                localStorage.setItem('qmf_lang', lang);
+                document.documentElement.lang = lang;
+                const dict = I18N[lang];
+                document.title = dict.page_title;
+
+                document.querySelectorAll('[data-i18n]').forEach(el => {
+                    const key = el.getAttribute('data-i18n');
+                    if (dict[key] !== undefined) el.textContent = dict[key];
+                });
+
+                document.querySelectorAll('[data-i18n-html]').forEach(el => {
+                    const key = el.getAttribute('data-i18n-html');
+                    if (dict[key] !== undefined) el.innerHTML = dict[key];
+                });
+
+                document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                    const key = el.getAttribute('data-i18n-placeholder');
+                    if (dict[key] !== undefined) el.setAttribute('placeholder', dict[key]);
+                });
+
+                document.querySelectorAll('.lang-btn').forEach(btn => {
+                    btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+                });
+
+                if (activeModalProjectId && !modal.classList.contains('hidden')) {
+                    openModal(activeModalProjectId);
                 }
-            };
+
+                if (notify && dict.toast_lang_switched) {
+                    showToast(dict.toast_lang_switched);
+                }
+            }
+
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const nextLang = btn.getAttribute('data-lang');
+                    if (nextLang !== currentLang) {
+                        applyLanguage(nextLang, true);
+                    }
+                });
+            });
 
             const modal = document.getElementById('project-modal');
             const modalBackdrop = document.getElementById('modal-backdrop');
 
             function openModal(id) {
-                const d = projectDetails[id];
+                const langProjects = PROJECT_DETAILS_I18N[currentLang] || PROJECT_DETAILS_I18N.vi;
+                const d = langProjects[id];
                 if (!d) return;
+                activeModalProjectId = id;
                 document.getElementById('m-category').textContent = d.category;
                 document.getElementById('m-title').textContent = d.title;
                 document.getElementById('m-challenge').textContent = d.challenge;
@@ -1107,6 +1688,7 @@
             }
 
             function closeModal() {
+                activeModalProjectId = null;
                 modal.classList.add('hidden');
                 modal.classList.remove('flex');
             }
@@ -1123,22 +1705,24 @@
             });
 
             // 8. Sao chép Số điện thoại & Email
-            function copyToClipboard(text, label) {
+            function copyToClipboard(text, typeKey) {
+                const dict = I18N[currentLang] || I18N.vi;
                 const tmp = document.createElement('input');
                 tmp.value = text;
                 document.body.appendChild(tmp);
                 tmp.select();
                 try {
                     document.execCommand('copy');
-                    showToast('Đã sao chép ' + label + ': ' + text);
+                    const prefix = typeKey === 'phone' ? dict.toast_copied_phone : dict.toast_copied_email;
+                    showToast(prefix + text);
                 } catch (err) {
-                    showToast('Vui lòng sao chép thủ công: ' + text);
+                    showToast(dict.toast_copy_manual + text);
                 }
                 document.body.removeChild(tmp);
             }
 
             document.getElementById('btn-copy-phone').addEventListener('click', () => {
-                copyToClipboard('0876768899', 'số điện thoại');
+                copyToClipboard('0876768899', 'phone');
             });
 
             document.getElementById('btn-copy-email').addEventListener('click', () => {
@@ -1160,10 +1744,14 @@
                     submitBtn.disabled = false;
                     submitBtn.classList.remove('opacity-70');
                     formConfirm.classList.remove('hidden');
-                    showToast('Yêu cầu trao đổi của bạn đã được gửi thành công!');
-                    setTimeout(() => formConfirm.classList.add('hidden'), 6000);
-                }, 300);
+                    const dict = I18N[currentLang] || I18N.vi;
+                    showToast(dict.toast_form_sent);
+                    setTimeout(() => formConfirm.classList.add('hidden'), 8000);
+                }, 450);
             });
+
+            // Áp dụng ngôn ngữ khởi tạo
+            applyLanguage(currentLang, false);
         });
     </script>
 </body>
